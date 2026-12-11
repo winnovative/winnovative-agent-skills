@@ -1,0 +1,9 @@
+{
+  "name": "winnovative-pdf-next",
+  "description": "Skills for code that uses Winnovative PDF Next, the PDF library for .NET: in C#, in Java, Python, Node.js, PHP and Go through the Self-hosted Service, and for moving Winnovative Classic applications to Winnovative PDF Next.",
+  "version": "1.0.0",
+  "author": { "name": "Winnovative Software Solutions", "url": "https://www.winnovative-software.com" },
+  "homepage": "https://github.com/winnovative/winnovative-agent-skills",
+  "license": "MIT",
+  "keywords": ["winnovative", "pdf", "html-to-pdf", "dotnet", "csharp", "java", "python", "nodejs", "php", "go", "self-hosted", "markdown", "pdf-to-markdown", "pdf-ua", "accessibility", "pdf-forms", "pdf-redaction", "digital-signature", "zugferd", "factur-x"]
+}

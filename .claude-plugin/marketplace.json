@@ -1,0 +1,11 @@
+{
+  "name": "winnovative",
+  "owner": { "name": "Winnovative Software Solutions", "url": "https://www.winnovative-software.com" },
+  "plugins": [
+    {
+      "name": "winnovative-pdf-next",
+      "source": "./",
+      "description": "The Winnovative PDF Next skills: HTML, Word and Excel to PDF, HTML, Office documents and PDF to Markdown, headers and footers, creating and editing PDF documents, forms, merge, split and redaction, PDF/UA and PDF/A, tagging PDF documents for accessibility, electronic invoices, digital signatures, PDF processing, deployment in the cloud, the migration from Classic to Next, the Self-hosted Service and the libraries for Java, Python, Node.js, PHP and Go."
+    }
+  ]
+}

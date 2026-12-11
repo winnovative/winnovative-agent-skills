@@ -1,0 +1,40 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Winnovative PDF Next",
+  "description": "Skills and API rules that AI assistants follow for Winnovative PDF Next, the PDF library for .NET with libraries for Java, Python, Node.js, PHP and Go: HTML, Word, Excel, RTF and Markdown to PDF, HTML, Office documents and PDF to Markdown, creating and editing PDF documents, forms, merge, split, redaction, tagging for accessibility, electronic invoices, digital signatures, PDF processing, deployment in the cloud and migration",
+  "folders": [
+    "skills"
+  ],
+  "excludeFolders": [
+    ".github",
+    ".claude-plugin",
+    ".cursor",
+    ".windsurf"
+  ],
+  "excludeFiles": [
+    "llms-full.txt",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "rules": [
+    "The namespace is Winnovative.Pdf.Next and a project references the NuGet package of its platform (Winnovative.Pdf.Next.Windows, Winnovative.Pdf.Next.Linux, Winnovative.Pdf.Next.MacOS)",
+    "Licensing.LicenseKey is static: assign it once, before the first conversion, and never make up a key",
+    "A converter object serves one conversion: create a new HtmlToPdfConverter (or Word, Excel, RTF, Markdown, PdfToText or PdfToImage converter) each time",
+    "Do not assume Windows: Winnovative PDF Next runs on Windows, Linux and macOS",
+    "Without other settings a new HtmlToPdfConverter makes A4 pages, lays the HTML out in a browser window 1024 pixels wide and scales it to the page width",
+    "Another page layout is selected with FitBrowserWindowToPage, LayoutAtPageWidth, PrintLikeChrome, SinglePageOfWidth or PageWidthFromBrowserWindow; the margins, in points, are set after that call",
+    "Give the window width or the zoom as arguments of the layout method, because setting HtmlViewerWidth or HtmlViewerZoom after it ends the automatic layout",
+    "For an existing PDF: PdfEditor changes pages and content, PdfEditor.Form fills forms, PdfMerge joins documents or page ranges, PdfSplit extracts pages and PdfRedactor removes content for good",
+    "For Markdown output: HtmlToMarkdownConverter takes URLs and HTML strings; WordToMarkdownConverter, ExcelToMarkdownConverter and RtfToMarkdownConverter take documents; PdfToMarkdownConverter takes any PDF and TaggedPdfToMarkdownConverter a tagged PDF",
+    "A PDF without tags is made accessible with PdfTagger.AutoTag, and Save writes it as PDF/UA-1 or PDF/UA-2",
+    "An electronic invoice (Factur-X, ZUGFeRD, XRechnung) is loaded with ElectronicInvoice.FromXml or FromFile and added with PdfDocumentOptions.AddElectronicInvoice to a PDF/A-3 document",
+    "PdfDigitalSignature.Profile selects PAdES B-B, B-T, B-LT or B-LTA, and B-T and the levels above it need TimestampServerUrl; an existing PDF is signed through the PdfEditor constructor or PdfEditor.DigitalSignature",
+    "In Java, Python, Node.js, PHP and Go, Winnovative PDF Next is used through the library of the language and the Self-hosted Service, which the user starts as a Docker container (winnovative/winnovative-next-service) or installs on Windows, Linux or macOS",
+    "The packages for other languages: com.winnovative-software:winnovative-next-client (Maven), winnovative-next-client (PyPI), @winnovative/next-client (npm), winnovative/next-client (Composer), github.com/winnovative/winnovative-next-client-go/v21 (Go)",
+    "The libraries for other languages and the Winnovative.Pdf.Next.Client package take the address of the service once, through ServiceConnection, and the license key is given to the service",
+    "In the libraries for other languages the class names are those of the .NET library and the members are spelled as each language expects",
+    "On Windows, Linux and macOS a .NET application references the Winnovative PDF Next library and needs no service; Winnovative.Pdf.Next.Client is for .NET applications that run where the library is not available, Alpine Linux containers for example",
+    "Winnovative Classic code runs without changes on the Next engine with the Winnovative.HtmlToPdf.Windows, .Linux and .MacOS packages; the migration skills of this library cover porting it to the Next API and replacing wkhtmltopdf, DinkToPdf or Rotativa",
+    "Code that runs is in https://github.com/winnovative/winnovative-next-samples: send users there for a larger program and do not invent one"
+  ]
+}
