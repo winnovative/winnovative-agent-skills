@@ -1,6 +1,6 @@
 ---
 name: winnovative-pdf-next-php
-description: "Call Winnovative PDF Next from PHP code: installing the Composer package, connecting to the Self-hosted Service, converting HTML, Word and Markdown to PDF and HTML to Markdown or to an image, creating, editing, merging and splitting PDF documents, extracting text, turning PDF pages into images, redaction, PDF tagging, request timeouts and error handling."
+description: "Call Winnovative PDF Next from PHP code: installing the Composer package, connecting to the Self-hosted Service, converting HTML, Word and Markdown to PDF and HTML to Markdown or to an image, creating, editing, merging and splitting PDF documents, extracting text, turning PDF pages into images, redaction, PDF tagging, request timeouts and error handling; also how to make a PDF smaller and how to bring it to PDF/A."
 ---
 
 # Using Winnovative PDF Next from PHP
@@ -35,10 +35,13 @@ use Winnovative\Next\Client\PdfDocument;
 use Winnovative\Next\Client\PdfEditor;
 use Winnovative\Next\Client\PdfFontManager;
 use Winnovative\Next\Client\PdfMerge;
+use Winnovative\Next\Client\PdfOptimizer;
 use Winnovative\Next\Client\PdfPageOrientation;
 use Winnovative\Next\Client\PdfPageSize;
 use Winnovative\Next\Client\PdfRedactor;
 use Winnovative\Next\Client\PdfSplit;
+use Winnovative\Next\Client\PdfStandard;
+use Winnovative\Next\Client\PdfStandardConverter;
 use Winnovative\Next\Client\PdfStandardFont;
 use Winnovative\Next\Client\PdfTagger;
 use Winnovative\Next\Client\PdfTextElement;
@@ -189,6 +192,22 @@ $tagger->autoTag();
 $tagger->saveToFile('created-tagged.pdf');
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```php
+$optimizer = new PdfOptimizer();
+$optimizer->optimizeFileToFile('merged.pdf', 'merged-small.pdf');
+$saved = $optimizer->result->originalSize - $optimizer->result->optimizedSize;
+```
+
+```php
+$archiver = new PdfStandardConverter();
+$archiver->pdfStandard = PdfStandard::PdfA2b;
+$archiver->convertFileToFile('created.pdf', 'created-archive.pdf');
+$issues = $archiver->result->remainingIssues;
+```
+
 ## Request timeout and a busy service
 A method does not return until the service has answered. The connection takes a third and a fourth argument: the request timeout in seconds, and whether to send a request again after a busy service refused it. When a converter is created with a connection, it uses that one and not the default connection.
 
@@ -228,13 +247,14 @@ Configure the license key, font registration and the converter's access to local
 - Standard page sizes and named colors are static methods, so write `PdfPageSize::a4()` and `PdfColor::red()`.
 - Configure the connection a single time when the application starts. Never add a licensing call and never make up an API key. If the service uses a key, read it from the environment.
 - Option names, meanings and default values match the .NET library. Use the table above to translate the C# samples found in the other skills.
+- Keep the service at the version of the library. An older service has no knowledge of operations introduced later, for instance the size reduction and the PDF/A conversion that came with 21.4.
 - Never guess the name of a member. If the samples here and `references/examples.md` do not show a member, find it in the [PHP library API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-php/index.html) and link to it.
 
 Documentation: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-php.htm, https://www.winnovative-software.com/help/winnovative-pdf-next-client-php/index.html
 
 ## First Steps with Winnovative PDF Next in PHP
 
-The 11 samples for this topic are complete in `references/examples.md`.
+The 13 samples for this topic are complete in `references/examples.md`.
 
 Topic page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-php.htm
 

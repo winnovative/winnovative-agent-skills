@@ -1,6 +1,6 @@
 ---
 name: winnovative-pdf-next-pdf-annotations
-description: "Annotate generated or existing PDFs with Winnovative PDF Next: clickable link annotations and sticky-note text annotations, destinations on internal pages, external URLs, styles of the border and of the highlight, icons of the notes, colour and opacity."
+description: "Annotate generated or existing PDFs with Winnovative PDF Next: clickable link annotations and sticky-note text annotations, destinations on internal pages, external URLs, styles of the border and of the highlight, icons of the notes, colour and opacity; how PdfEditor reads, changes and deletes the annotations an existing PDF already has."
 ---
 
 # Link annotations and text annotations in Winnovative PDF Next
@@ -19,8 +19,9 @@ such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnova
 - **`PdfLinkPageLocation`**: Sets the position and the zoom of the target page for the moment a PdfLinkAnnotation made with ToPageLocation is followed. Pick a static factory...
 - **`PdfTextAnnotation`**: An annotation in the style of a sticky note. It appears as an icon that can be clicked, on a given page of the PDF. A click on the icon opens a popup with the note t...
 - **`PdfTextAnnotationIcon`**: The icon that a sticky-note text annotation shows on the surface of the page
+- **`PdfAnnotationInfo`**: An annotation found in an existing PDF document, given by GetAnnotations of the editor; its properties are changed with UpdateAnnotation and it is deleted with RemoveAnnotation
 
-In total: 7 types, 48 public members. `references/api.md` lists every member next to its shipped
+In total: 8 types, 59 public members. `references/api.md` lists every member next to its shipped
 summary. Never guess a member name that the file does not contain.
 
 ## Link annotations in PDF documents you create
@@ -109,6 +110,52 @@ pdfEditor.AddTextAnnotation(ann);
 `references/examples.md` holds in full the 2 samples of the topic.
 
 Topic page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/add-text-annotations-to-existing-pdf.htm
+
+## Annotations that an existing PDF already has
+
+Call `PdfEditor.GetAnnotations` to receive, as `PdfAnnotationInfo` objects, the annotations that a page held at the moment the document was opened. Notes, links, text marks and drawings are in the list; form fields are not, and neither is anything the same editor added. An annotation is changed by assigning `Contents`, `Author`, `Subject`, `Color` or `Hidden` and then calling `UpdateAnnotation`. `RemoveAnnotation` deletes it, with its pop-up window and its replies. If the type of the annotation does not allow a change, an exception is thrown. Signed documents accept no change.
+
+### Read the Annotations of a Page
+
+```csharp
+using PdfEditor pdfEditor = new PdfEditor(inputPdfBytes, null);
+
+for (int pageNumber = 1; pageNumber <= pdfEditor.PageCount; pageNumber++)
+{
+    foreach (PdfAnnotationInfo annotation in pdfEditor.GetAnnotations(pageNumber))
+        Console.WriteLine("Page {0}: {1} by {2}: {3}", pageNumber, annotation.Type, annotation.Author, annotation.Contents);
+}
+```
+
+### Change an Annotation
+
+```csharp
+foreach (PdfAnnotationInfo annotation in pdfEditor.GetAnnotations(1))
+{
+    if (annotation.Type == "Highlight")
+    {
+        annotation.Author = "Reviewer";
+        annotation.Color = PdfColor.Yellow;
+        pdfEditor.UpdateAnnotation(annotation);
+    }
+}
+```
+
+### Remove an Annotation
+
+```csharp
+foreach (PdfAnnotationInfo annotation in pdfEditor.GetAnnotations(1))
+{
+    if (annotation.Type == "Text" && annotation.Author == "Draft Reviewer")
+        pdfEditor.RemoveAnnotation(annotation);
+}
+
+byte[] outPdfBytes = pdfEditor.Save();
+```
+
+The 4 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/read-update-and-remove-annotations-in-pdf.htm
 
 ## Rules for all the samples of this skill
 

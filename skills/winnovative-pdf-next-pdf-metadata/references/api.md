@@ -15,7 +15,7 @@ This class encapsulates the options to control the PDF document description (aut
 - `CreatedDate`: Gets or sets the date and time when the PDF document was created
 - `Creator`: Gets or sets the name of the creator application of the PDF document
 - `Keywords`: Gets or sets the keywords of the PDF document
-- `Language`: Gets or sets the language of the PDF document as a BCP 47 language tag, for example "en-US". The value is written to the document catalog and, when a PDF/UA or PDF/A standard is active, to the XMP metadata. A value set here replaces the language declared by the HTML document; left empty, the language declared by the HTML document is used. The default is empty
+- `Language`: Gets or sets the language of the PDF document as a BCP 47 language tag, for example "en-US". The value is written to the document catalog and, when a PDF/UA or PDF/A standard is active, to the XMP metadata. A value set here replaces the language declared by the HTML document; left empty, the language declared by the HTML document is used. In a PDF editor the property holds the language of the loaded document and an empty value removes it. The default is empty
 - `ModificationDate`: Gets the date and time when the loaded PDF document was last modified. The value is DateTime.MinValue when the document has no modification date or when it was not loaded from an existing PDF document. The modification date of the saved document is set by the library
 - `Producer`: Gets the producer of the loaded PDF document. The value is empty when the document was not loaded from an existing PDF document. The producer of the saved document is set by the library
 - `Subject`: Gets or sets the subject of the PDF document

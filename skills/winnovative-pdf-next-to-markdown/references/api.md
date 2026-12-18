@@ -215,7 +215,7 @@ Converts PDF documents to Markdown. The headings, paragraphs, lists, tables, cod
 - `PdfLoaderFilePath`: Sets the full path of the PDF loader file
 - `RemoveHeadersAndFooters`: A flag indicating if the text that repeats at the top and at the bottom of the pages, like the page headers, the page footers and the page numbers, is left out of the Markdown. The default value is true
 - `RunTimeoutSec`: The maximum time in seconds allowed for a conversion. The default value is 60 seconds
-- `UserPassword`: User password to open a password-protected PDF document
+- `UserPassword`: User password to open a password-protected PDF document. The owner password of the document is accepted here too
 
 ### Methods
 

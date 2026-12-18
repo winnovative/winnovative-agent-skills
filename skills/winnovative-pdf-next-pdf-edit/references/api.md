@@ -70,9 +70,14 @@ Allows editing of existing PDF documents by adding HTML content, text, images an
 - `AddText`: Adds a text element to a page of the document, at the position given by the element relative to the top left corner of the page. When the ContinueOnNextPage property of the element is true, the text that does not fit on the page continues on the following pages of the document, or on pages inserted after the given page when InsertContinuationPages is true, between the ContinuationTopMargin and ContinuationBottomMargin margins of the pages. The text can contain the {page_number} and {total_pages} placeholders, replaced with the number of the given page and the page count of the document; a text with placeholders is rendered on the given page only
 - `AddTextAnnotation`: Adds a sticky-note text annotation displayed as a clickable icon on a specific page. Clicking the icon opens a popup with the note text. The annotation also appears in the viewer's Comments panel
 - `Dispose`: Releases all resources used by this instance
+- `GetAnnotations`: Gets the annotations a page had when the document was opened, for example notes, links, text marks and drawings. The fields of the form are read with Form and are not listed, and neither are the annotations added with this editor
+- `GetEmbeddedFiles`: Gets the files attached to the document when it was opened: the files of the Attachments panel and the files attached to pages as icons. The files added with this editor are not listed
 - `GetPdfPageInfo`: Gets detailed information about a specific page in the loaded PDF document.
+- `GetSignatures`: Gets the digital signatures and the document time stamps the document had when it was opened, in the order they were added, and checks for each of them that the content it covers was not changed after signing. The signing certificates are not checked
 - `InsertPage`: Inserts a new blank page before the page with the given number. The pages from that number on are shifted by one. The new page has the given size, or the size of the page it is inserted before when no size is given. The content, the links and the bookmarks of the existing pages are not changed; the bookmarks and the open action set in the editor keep pointing to the same pages
 - `MovePage`: Moves a page to another position in the document. The other pages keep their order. The content, the links and the bookmarks of the pages are not changed; the bookmarks and the open action set in the editor keep pointing to the same pages
+- `RemoveAnnotation`: Removes an annotation from its page, together with its pop-up window and the replies to it
+- `RemoveEmbeddedFile`: Removes a file attached to the document from the Attachments panel and from the pages where it is attached as an icon
 - `RemovePage`: Removes a page from the document. The pages after it are shifted by one. The bookmarks and the links that led to the removed page lose their destination; the bookmarks and the open action set in the editor keep pointing to the same pages
 - `RemovePages`: Removes pages from the document. The remaining pages are renumbered. The bookmarks and the links that led to the removed pages lose their destination; the bookmarks and the open action set in the editor keep pointing to the same pages
 - `RotatePage`: Rotates a page by a multiple of 90 degrees, clockwise for a positive angle. The rotation is added to the current rotation of the page. The page is rotated before content is added to it in the editor
@@ -80,4 +85,20 @@ Allows editing of existing PDF documents by adding HTML content, text, images an
 - `SaveAsync`: Asynchronously saves the edited PDF to a memory buffer and releases all resources
 - `SaveToFile`: Saves the edited PDF to a file and releases all resources
 - `SaveToFileAsync`: Asynchronously saves the edited PDF to a file and releases all resources
+- `SetPageBox`: Sets or removes a box of a page, for example the crop box to show only a part of the page. The rectangle is given the way GetPdfPageInfo gives the boxes: in points, measured from the top left corner of the media box of the page, before the rotation of the page. The content of the page is not changed. Set the media box and the crop box of a page before adding content to it in the editor
 - `SetPageRotation`: Sets the rotation of a page: 0, 90, 180 or 270 degrees clockwise. The page is rotated before content is added to it in the editor
+- `UpdateAnnotation`: Writes the changed properties of an annotation to the document: the text, the author, the subject, the color and whether the annotation is hidden
+
+## PdfPageBox
+
+Reference: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/T_Winnovative_Pdf_Next_PdfPageBox.htm
+
+The boxes that describe the areas of a PDF page
+
+### Fields and values
+
+- `ArtBox`: The art box, the area of the meaningful content of the page
+- `BleedBox`: The bleed box, the area the content is clipped to when the page is printed in a production environment
+- `CropBox`: The crop box, the area of the page that is displayed and printed
+- `MediaBox`: The media box, the whole area of the page
+- `TrimBox`: The trim box, the size of the finished page after trimming

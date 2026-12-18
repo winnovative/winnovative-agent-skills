@@ -14,7 +14,7 @@ The namespace is `Winnovative.Pdf.Next`. Reference a single NuGet package, built
 
 - **`PdfSplit`**: Builds new PDF documents out of pages taken from a PDF document: pages in a range, pages that page ranges select, or the document divided into parts of a given size
 
-In total: 1 type with 14 public members. `references/api.md` lists all members with their shipped
+In total: 1 type with 15 public members. `references/api.md` lists all members with their shipped
 summaries; never invent a member name absent from that file.
 
 ## Which method to call
@@ -61,7 +61,7 @@ List<byte[]> parts = pdfSplit.SplitByPageCount(2);
 List<byte[]> chapters = pdfSplit.SplitByPageRanges(new[] { "1-2", "3-5", "6-" });
 ```
 
-The 3 complete samples of this topic: `references/examples.md`.
+The 4 complete samples of this topic: `references/examples.md`.
 
 Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/split-pdf-documents.htm
 

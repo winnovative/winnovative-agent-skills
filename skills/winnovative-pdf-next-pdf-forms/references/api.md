@@ -94,6 +94,7 @@ The interactive form of a loaded document. It reads the fields of the document, 
 - `AddSubstitutionFont`: Adds a font used to display the characters missing from the font of a field, when a value is set in a script or language the field font does not cover
 - `ContainsField`: Checks if the form has a field with the given name
 - `ExportFdf`: Exports the current values of the fields as FDF data
+- `ExportFdfAsync`: Asynchronously exports the current values of the fields as FDF data. Do not use the document for another operation until the task completes
 - `FlattenAllFields`: Flattens all the fields when the document is saved: their current appearance becomes static page content and the form is removed from the document
 - `FlattenField`: Flattens a field when the document is saved: its current appearance becomes static page content and the field is removed from the form
 - `GetField`: Gets the description of a field

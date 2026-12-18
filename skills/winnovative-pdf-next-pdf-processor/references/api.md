@@ -19,7 +19,7 @@ Provides PDF to text conversion functionality
 - `PdfLoaderFilePath`: Sets the full path of the PDF loader file
 - `RunTimeoutSec`: The maximum time allowed for this tool to run
 - `TextLayout`: Text layout of the resulting document
-- `UserPassword`: User password to open a password-protected PDF document
+- `UserPassword`: User password to open a password-protected PDF document. The owner password of the document is accepted here too
 
 ### Methods
 
@@ -112,7 +112,7 @@ Encapsulates PDF to image conversion functionality and allows converting PDF pag
 - `RunTimeoutSec`: Maximum time allowed for this tool to run
 - `StdFontsDir`: Directory that contains standard PDF fonts
 - `TransparencyEnabled`: Enables image background transparency. The default value is false
-- `UserPassword`: User password used to open a password-protected PDF document
+- `UserPassword`: User password used to open a password-protected PDF document. The owner password of the document is accepted here too
 
 ### Methods
 
@@ -199,7 +199,7 @@ Encapsulates the PDF Images Extractor functionality and allows you to extract im
 - `OwnerPassword`: Owner password to open a password-protected PDF document
 - `PdfLoaderFilePath`: Sets the full path of the PDF loader file
 - `RunTimeoutSec`: The maximum time allowed for this tool to run
-- `UserPassword`: User password to open a password-protected PDF document
+- `UserPassword`: User password to open a password-protected PDF document. The owner password of the document is accepted here too
 
 ### Methods
 

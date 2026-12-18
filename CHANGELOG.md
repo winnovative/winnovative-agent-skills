@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+- Updated for Winnovative PDF Next 21.4.
+- Three skills added: `PdfOptimizer` for smaller PDF files, `PdfStandardConverter` for bringing existing PDF documents to PDF/A, and `PdfPrinter` for printing PDF documents.
+- More in the existing skills: annotations of an existing PDF read, changed and deleted; attached files listed, extracted and removed; signatures of a document read; page boxes set; text lines and words of a page.
+- The Java, Python, Node.js, PHP and Go skills and the .NET client skill now include the size reduction and the PDF/A conversion.
+
 ## 1.0.0
 - First release, for Winnovative PDF Next 21.1.
 - 45 skills: HTML to PDF and to image, page setup, headers and footers, Word, Excel, RTF and Markdown to PDF, conversions to Markdown, creating, editing, merging, splitting, redacting and tagging PDF documents, forms, standards, electronic invoices, security and digital signatures, deployment with Docker, Azure, AWS, Google Cloud and Kubernetes, licensing, troubleshooting and the migrations from Winnovative Classic and from wkhtmltopdf.

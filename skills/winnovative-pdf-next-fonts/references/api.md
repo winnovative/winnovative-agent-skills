@@ -63,6 +63,7 @@ Represents a font used to render text in a PDF document
 - `CreateWithColor`: Creates a new font using the same base font, size, and style with a different color
 - `CreateWithSize`: Creates a new font using the same base font and color with a different size
 - `CreateWithStyle`: Creates a new font using the same base font, size, and color with a different style
+- `GetMissingCharacters`: Gets the characters of a text that this font cannot show. A text written with a font that does not have its characters is not visible in the document, so check the text first and choose another font when the result is not empty. Line breaks and other control and formatting characters are not checked. A half of a surrogate pair that is not followed or preceded by its other half cannot be shown and is returned as it is
 - `GetTextWidth`: Measures the width in points of a text written on one line with this font
 
 ## PdfBaseFont

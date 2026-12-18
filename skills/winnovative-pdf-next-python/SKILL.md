@@ -1,6 +1,6 @@
 ---
 name: winnovative-pdf-next-python
-description: "Call Winnovative PDF Next from Python code: installing the PyPI package, connecting to the Self-hosted Service, converting HTML, Word and Markdown to PDF and HTML to Markdown or to an image, how to create, edit, merge and split PDF documents, extracting text, rendering PDF pages to images, redaction, tagging a PDF, calls with asyncio and error handling."
+description: "Call Winnovative PDF Next from Python code: installing the PyPI package, connecting to the Self-hosted Service, converting HTML, Word and Markdown to PDF and HTML to Markdown or to an image, how to create, edit, merge and split PDF documents, extracting text, rendering PDF pages to images, redaction, tagging a PDF, calls with asyncio and error handling; also how to make a PDF smaller and how to bring it to PDF/A."
 ---
 
 # Winnovative PDF Next for Python applications
@@ -30,9 +30,10 @@ import os
 from winnovative_next_client import (
     WinnovativeNextClientError, WinnovativeNextSourcePdfError, HtmlToImageConverter,
     HtmlToMarkdownConverter, HtmlToPdfConverter, ImageType, MarkdownToPdfConverter,
-    PdfDocument, PdfEditor, PdfFontManager, PdfMerge, PdfPageOrientation, PdfPageSize,
-    PdfRedactor, PdfSplit, PdfStandardFont, PdfTagger, PdfTextElement, PdfToImageConverter,
-    PdfToMarkdownConverter, PdfToTextConverter, ServiceConnection, WordToPdfConverter)
+    PdfDocument, PdfEditor, PdfFontManager, PdfMerge, PdfOptimizer, PdfPageOrientation,
+    PdfPageSize, PdfRedactor, PdfSplit, PdfStandard, PdfStandardConverter, PdfStandardFont,
+    PdfTagger, PdfTextElement, PdfToImageConverter, PdfToMarkdownConverter, PdfToTextConverter,
+    ServiceConnection, WordToPdfConverter)
 ```
 
 ```python
@@ -174,6 +175,22 @@ tagger.auto_tag()
 tagger.save_to_file("created-tagged.pdf")
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```python
+optimizer = PdfOptimizer()
+optimizer.optimize_to_file("merged.pdf", "merged-small.pdf")
+saved = optimizer.result.original_size - optimizer.result.optimized_size
+```
+
+```python
+archiver = PdfStandardConverter()
+archiver.pdf_standard = PdfStandard.PdfA2b
+archiver.convert_to_file("created.pdf", "created-archive.pdf")
+issues = archiver.result.remaining_issues
+```
+
 ## Calls with asyncio
 For asyncio code, each conversion method and each save method comes with a second version whose name has the `_async` suffix. A few methods that write their result to a file exist only in synchronous form; `convert_to_pdf_file` of `WordToPdfConverter` is an example.
 
@@ -212,13 +229,14 @@ Some settings are made a single time on the service and never in the code: the l
 - Outside asyncio code, do not call the `_async` methods. All other methods block until the answer of the service arrives.
 - Configure the connection a single time, at startup. Never add a licensing call and never make up an API key. If the service uses a key, take it from the environment.
 - Option names, meanings and default values match the .NET library, so the C# samples in the other skills can be translated using the table above.
+- Keep the service at the version of the library. An older service has no knowledge of operations introduced later, for instance the size reduction and the PDF/A conversion that came with 21.4.
 - Member names are never guessed. If neither the samples here nor `references/examples.md` show a member, find it in the [Python library API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-python/index.html) and link to it.
 
 Documentation: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-python.htm, https://www.winnovative-software.com/help/winnovative-pdf-next-client-python/index.html
 
 ## Winnovative PDF Next in Python: Getting Started
 
-The 11 samples for this topic are given in full in `references/examples.md`.
+The 13 samples for this topic are given in full in `references/examples.md`.
 
 Read the whole topic at https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-python.htm
 

@@ -12,12 +12,12 @@ Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/htm
 <dependency>
     <groupId>com.winnovative-software</groupId>
     <artifactId>winnovative-next-client</artifactId>
-    <version>21.1.0</version>
+    <version>21.4.1</version>
 </dependency>
 ```
 
 ```groovy
-implementation 'com.winnovative-software:winnovative-next-client:21.1.0'
+implementation 'com.winnovative-software:winnovative-next-client:21.4.1'
 ```
 
 ### Set the Address of the Service
@@ -43,6 +43,14 @@ converter.convertUrlToFile("https://www.winnovative-software.com", "page.pdf");
 // an HTML string, with the base URL of its images and CSS
 byte[] pdf = converter.convertHtml(
     "<h1>Hello World</h1>", "https://www.winnovative-software.com");
+```
+
+### Convert a Page That Lives on Your Computer
+
+```java
+HtmlToPdfConverter converter = new HtmlToPdfConverter();
+converter.setSendLocalResources(true);
+converter.convertUrlToFile("/home/user/site/index.html", "site.pdf");
 ```
 
 ### Convert Word, Excel, RTF and Markdown to PDF
@@ -96,6 +104,14 @@ try (PdfTagger tagger = new PdfTagger(pdf)) {
     tagger.autoTag();
     tagger.saveToFile("report-tagged.pdf");
 }
+```
+
+### Optimize, Archive and Inspect PDF Documents
+
+```java
+PdfOptimizer optimizer = new PdfOptimizer();
+optimizer.optimizeToFile("merged.pdf", "merged-small.pdf");
+System.out.println(optimizer.getResult().getOptimizedSize());
 ```
 
 ### Asynchronous Methods

@@ -39,6 +39,14 @@ pdf, err := converter.ConvertHtml(
     "<h1>Hello World</h1>", "https://www.winnovative-software.com")
 ```
 
+### Convert a Page That Lives on Your Computer
+
+```go
+converter := winnovativenext.NewHtmlToPdfConverter()
+converter.SendLocalResources = true
+err := converter.ConvertUrlToFile("/home/user/site/index.html", "site.pdf")
+```
+
 ### Convert Word, Excel, RTF and Markdown to PDF
 
 ```go
@@ -91,6 +99,14 @@ defer tagger.Dispose()
 tagger.Language = "en-US"
 err = tagger.AutoTag()
 err = tagger.SaveToFile("report-tagged.pdf")
+```
+
+### Optimize, Archive and Inspect PDF Documents
+
+```go
+optimizer := winnovativenext.NewPdfOptimizer()
+err := optimizer.OptimizeFileToFile("merged.pdf", "merged-small.pdf", "")
+fmt.Println(optimizer.Result().OriginalSize, optimizer.Result().OptimizedSize)
 ```
 
 ### Cancellation and Deadlines

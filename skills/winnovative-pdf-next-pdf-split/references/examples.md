@@ -20,7 +20,7 @@ byte[] rangesPdf = pdfSplit.ExtractPages("1,3-4,6-");
 byte[] remainingPdf = pdfSplit.RemovePages("2,5");
 ```
 
-### Split by Page Count and by Page Ranges
+### Split in Several Documents
 
 ```csharp
 // Two pages per document
@@ -28,6 +28,10 @@ List<byte[]> parts = pdfSplit.SplitByPageCount(2);
 
 // One document for each range
 List<byte[]> chapters = pdfSplit.SplitByPageRanges(new[] { "1-2", "3-5", "6-" });
+```
+
+```csharp
+List<byte[]> sections = await pdfSplit.SplitByPageRangesAsync(new[] { "1-2", "3-" }, cancellationToken);
 ```
 
 ### Code Sample - Split PDF Documents

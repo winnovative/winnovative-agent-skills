@@ -37,9 +37,13 @@ Removes text, images and graphics from areas of the pages of a PDF document. The
 - `AddRedactionAnnotations`: Marks for redaction the areas of the redaction annotations of the document, with the fill color and the overlay text set in each annotation. The annotations are removed from the saved document
 - `Dispose`: Releases all resources used by this instance
 - `FindPersonalData`: Finds personal data recognized by its format in the text of the document, like email addresses, phone numbers, bank account and payment card numbers. Review the results before marking them for redaction
+- `FindPersonalDataAsync`: Asynchronously finds personal data recognized by its format in the text of the document, like email addresses, phone numbers, bank account and payment card numbers. Review the results before marking them for redaction. Do not use this object for another operation until the task completes
 - `FindText`: Finds a text in all the pages of the document. The white space of the searched text matches any white space, including a line break
 - `FindText`: Finds the texts that match a regular expression in all the pages of the document. The text of a page is read in reading order, with one space between words and one line break between lines
+- `FindTextAsync`: Asynchronously finds a text in all the pages of the document. The white space of the searched text matches any white space, including a line break. Do not use this object for another operation until the task completes
+- `FindTextAsync`: Asynchronously finds the texts that match a regular expression in all the pages of the document. The text of a page is read in reading order, with one space between words and one line break between lines. Do not use this object for another operation until the task completes
 - `GetPdfPageInfo`: Gets the size, rotation and boxes of a page of the loaded document
+- `GetTextLines`: Gets the text of a page as lines in reading order, each with its words and the places they have on the page
 - `RedactPage`: Marks a whole page for redaction. All the content of the page is removed, including the content outside the visible area of the page
 - `RedactPages`: Marks a range of pages for redaction, as RedactPage does for each page
 - `RedactPersonalData`: Marks for redaction the personal data found by FindPersonalData. The same texts are replaced with OverlayText, or with the word Redacted when it is not set, in the document information, metadata, bookmarks, annotation and form field values and alternate descriptions
@@ -123,3 +127,29 @@ A text found in a page by FindText or FindPersonalData, with the areas it covers
 - `PersonalDataType`: The kind of personal data found by FindPersonalData, or None for a text found by the other searches
 - `Quads`: The corners of the text on each line it occupies, following the direction of the text, which gives the exact area of rotated text
 - `Text`: The text found
+
+## PdfTextLine
+
+Reference: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/T_Winnovative_Pdf_Next_PdfTextLine.htm
+
+A line of text of a page as returned by GetTextLines, with its words and the place it has on the page, measured in points from the top left corner of the displayed page
+
+### Properties
+
+- `Bounds`: The rectangle that holds the line
+- `PageNumber`: The 1-based number of the page
+- `Quad`: The corners of the line along the direction of its text, which differ from the corners of Bounds for a rotated text
+- `Text`: The text of the line in reading order, with one space between words
+- `Words`: The words of the line in reading order
+
+## PdfTextWord
+
+Reference: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/T_Winnovative_Pdf_Next_PdfTextWord.htm
+
+A word of a line of text of a page, with the place it has on the page, measured in points from the top left corner of the displayed page
+
+### Properties
+
+- `Bounds`: The rectangle that holds the word
+- `Quad`: The corners of the word along the direction of its text, which differ from the corners of Bounds for a rotated text
+- `Text`: The text of the word

@@ -48,7 +48,7 @@ such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnova
 - **`PdfGoToPageAction`**: An action for displaying a document page
 - **`PdfGoToNamedDestinationAction`**: An action for displaying a named destination in the document
 
-This skill covers 35 types with 228 public members. `references/api.md` holds the full list of members
+This skill covers 35 types with 229 public members. `references/api.md` holds the full list of members
 together with their shipped summaries. Never guess a member name that is missing from that list.
 
 PDF forms can be handled in three ways:

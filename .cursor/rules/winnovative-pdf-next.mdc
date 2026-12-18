@@ -90,17 +90,20 @@ https://github.com/winnovative/winnovative-next-samples has projects that build 
 | `skills/winnovative-pdf-next-pdf-inspect` | Inspect an existing PDF with Winnovative PDF Next before you process it |
 | `skills/winnovative-pdf-next-pdf-merge` | Merge PDF files in .NET using PdfMerge from Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-split` | Split existing PDF documents and extract their pages in .NET using PdfSplit from Winnovative PDF Next |
+| `skills/winnovative-pdf-next-pdf-optimize` | Make existing PDF files smaller in .NET using PdfOptimizer from Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-annotations` | Annotate generated or existing PDFs with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-attachments` | Attach files to a PDF using Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-forms` | Handle interactive PDF forms with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-redaction` | Redact existing PDF documents for good in .NET with the Winnovative PDF Next PdfRedactor |
 | `skills/winnovative-pdf-next-fonts` | Use fonts in PDF documents made with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-standards` | Generate PDF documents that comply with standards using Winnovative PDF Next |
+| `skills/winnovative-pdf-next-pdf-to-pdfa` | Bring existing PDF documents to PDF/A in .NET using PdfStandardConverter from Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-tagging` | Make existing PDF documents accessible in .NET with the Winnovative PDF Next PdfTagger |
 | `skills/winnovative-pdf-next-electronic-invoices` | Create electronic invoices in Factur-X, ZUGFeRD and XRechnung form and Order-X electronic orders with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-security-signatures` | Secure and digitally sign PDF files with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-metadata` | Control the description stored in a PDF document and the way viewers open it with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-processor` | Read content out of existing PDF documents using the PDF Processor of Winnovative PDF Next |
+| `skills/winnovative-pdf-next-pdf-print` | Send PDF documents to a system printer without any dialog from .NET code using PdfPrinter from Winnovative PDF Next, on Windows, Linux and macOS |
 | `skills/winnovative-licensing` | Set the license key of Winnovative PDF Next in a .NET application, learn what demo mode and its watermark are, and find the place for the key in services and web applications. |
 | `skills/winnovative-pdf-next-deployment` | Set up and ship Winnovative PDF Next |
 | `skills/winnovative-pdf-next-docker` | Deploy Winnovative PDF Next inside Docker containers for Linux and Windows |

@@ -17,7 +17,7 @@ such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnova
 - **`PdfFontStyle`**: Flags for the font style applied when text is rendered
 - **`PdfUnicodeRanges`**: Predefined ranges of Unicode characters to pass to CreateBaseFont. A range is an array of two integers that give the inclusive start and ...
 
-Covered here: 6 types with 76 public members. `references/api.md` lists every member
+Covered here: 6 types with 77 public members. `references/api.md` lists every member
 with its shipped summary. Never guess a member name that is missing from that list.
 
 ## Fonts come in three kinds
@@ -88,6 +88,10 @@ Call `PdfFont.GetTextWidth(text)` to get the width, in points, that a text has w
 single line. `Ascent` and `Descent` give how far the top and the bottom of the line box are from the baseline. With these
 values you can fit or align text before adding it. For Word documents the fonts are selected on the converter through
 `UseEmbeddedFonts`, `FontFiles` and `FallbackFontFiles` (`winnovative-pdf-next-document-converters`).
+
+## Characters that a font cannot show
+
+Pass a text to `PdfFont.GetMissingCharacters` and you receive those of its characters that the font has no shape for. Text written in a font that lacks its characters does not show in the document. Test the text ahead of writing it, and switch to a different font if the returned value is not empty.
 
 ## Rules for all the samples in this skill
 

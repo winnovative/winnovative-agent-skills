@@ -618,7 +618,7 @@ HtmlToPdfConverter htmlToPdfConverter = new HtmlToPdfConverter();
 htmlToPdfConverter.TriggeringMode = TriggeringMode.Manual;
 ```
 
-### Execute a Script after the Page Is Loaded
+### Script Executed after Load
 
 ```csharp
 htmlToPdfConverter.ScriptToExecuteAfterLoad =
@@ -786,7 +786,7 @@ namespace Winnovative_Next_AspNetDemo.Controllers.HTML_to_PDF
         }
     </script>
 </head>
-<body onload="count()" style="font-family: Verdana, sans-serif; font-size: 14px ">
+<body onload="count()" style="font-family: Verdana, sans-serif; font-size: 14px">
     The <span style="color: green"><b>count()</b></span> function is called immediately after the HTML page was loaded as a handler of the <span style="color: blue"><b>onload event</b></span> of the body element. The
     <span style="color: green"><b>count()</b></span> function increments the counter and schedules a new call to the same function to occur after 1 second if the counter did not reach the value 5 yet.<br />
     <ul>

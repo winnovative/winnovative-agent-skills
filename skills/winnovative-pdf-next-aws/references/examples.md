@@ -93,7 +93,7 @@ dotnet publish -c Release -r win-x64 --self-contained false -o publish
 
 Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/publish-to-aws-lambda.htm
 
-### Project file
+### Create the Lambda Function Project
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -107,12 +107,10 @@ Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/htm
     <PackageReference Include="Amazon.Lambda.Core" Version="2.5.0" />
     <PackageReference Include="Amazon.Lambda.APIGatewayEvents" Version="2.7.1" />
     <PackageReference Include="Amazon.Lambda.Serialization.SystemTextJson" Version="2.4.4" />
-    <PackageReference Include="Winnovative.Pdf.Next.HtmlToPdf.Linux" Version="21.1.0" />
+    <PackageReference Include="Winnovative.Pdf.Next.HtmlToPdf.Linux" Version="21.4.1" />
   </ItemGroup>
 </Project>
 ```
-
-### Function.cs
 
 ```csharp
 using Amazon.Lambda.APIGatewayEvents;
@@ -153,8 +151,6 @@ public class Function
 dotnet publish -c Release -r linux-x64 --self-contained false -o publish
 ```
 
-### Dockerfile
-
 ```dockerfile
 FROM public.ecr.aws/lambda/dotnet:10
 
@@ -175,8 +171,6 @@ ENV HOME=/tmp
 
 CMD ["PdfFunction::PdfFunction.Function::FunctionHandler"]
 ```
-
-### Build the Container Image
 
 ```bash
 docker build --platform linux/amd64 --provenance=false --sbom=false -t pdf-function .

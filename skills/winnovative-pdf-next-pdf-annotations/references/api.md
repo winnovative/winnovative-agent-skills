@@ -122,3 +122,23 @@ Icon displayed on the page surface for a sticky-note text annotation
 - `NewParagraph`: Pilcrow sign with an insertion mark. Suggests that a new paragraph starts here
 - `Note`: Folded-corner note paper. Default icon used by Adobe Acrobat
 - `Paragraph`: Pilcrow sign. Marks a paragraph
+
+## PdfAnnotationInfo
+
+Reference: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/T_Winnovative_Pdf_Next_PdfAnnotationInfo.htm
+
+An annotation of an existing PDF document, as returned by the GetAnnotations method of the PDF editor. To change the annotation set its properties and call the UpdateAnnotation method of the editor; to remove it call the RemoveAnnotation method of the editor
+
+### Properties
+
+- `Author`: The author of the annotation
+- `Bounds`: The rectangle of the annotation in points, measured from the top left corner of the page as it is displayed
+- `Color`: The color of the annotation, or null when the annotation gives no color. The color can be changed for the Highlight, Underline, StrikeOut, Squiggly, Square, Circle, Line, Ink and Link annotations. An annotation other than a link is drawn again in a plain style when its color changes: a line, a shape or a drawing loses its line endings such as arrow heads, its dashes, its cloudy border and its caption. Set the color to null to remove it while the annotation keeps how it looks; an annotation that is not drawn yet is then drawn in black, or in yellow for a highlight
+- `Contents`: The text of the annotation: the text of a note or of a comment, or the description of the annotation. The text of a FreeText annotation can be read but cannot be changed
+- `Hidden`: True when the annotation is not shown on the page. The PDF/A standard does not allow hidden annotations: hiding an annotation of a PDF/A document makes the document no longer conform to it
+- `ModifiedDate`: The date and time when the annotation was last modified, or null when the annotation does not give it
+- `Name`: The name that identifies the annotation in its page, or null when the annotation has no name
+- `PageNumber`: The 1-based number of the page of the annotation when it was read
+- `Subject`: The subject of the annotation
+- `Type`: The type of the annotation as the PDF format names it, for example Text for a note, Link, FreeText, Highlight, Underline, StrikeOut, Squiggly, Square, Circle, Line, Ink, Stamp or FileAttachment
+- `Url`: The address a Link annotation opens, or null when the annotation does not open an address

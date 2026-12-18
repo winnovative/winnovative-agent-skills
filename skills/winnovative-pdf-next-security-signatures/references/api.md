@@ -161,3 +161,27 @@ An empty signature field placed in a page of the document, to be signed later by
 - `Width`: The width of the field, in points
 - `X`: The left position of the field in the page, in points
 - `Y`: The top position of the field in the page, in points
+
+## PdfSignatureDetails
+
+Reference: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/T_Winnovative_Pdf_Next_PdfSignatureDetails.htm
+
+A digital signature or a document time stamp of an existing PDF document, as returned by the GetSignatures method of the PDF editor
+
+### Properties
+
+- `CertificateIssuer`: The issuer of the signing certificate, or null when the signature could not be read
+- `CertificateSubject`: The subject of the signing certificate, or null when the signature could not be read
+- `CoversWholeDocument`: True when the signature covers the whole file. False when content was added to the document after this signature, for example another signature or the values of form fields, and when the part of the file the signature declares as signed is not the file without the signature value
+- `FieldName`: The name of the signature field
+- `IsDocumentTimestamp`: True for a document time stamp, which is made by a time stamp server and has no signer
+- `IsIntact`: True when the content the signature covers was not changed after it was signed and the signature matches the key of its certificate. False when the content was changed, when the part of the file the signature declares as signed is not the file without the signature value, and when the signature cannot be checked, for example when it does not include its certificate. The signing certificate itself is not checked: whether it is trusted, valid at the signing time and not revoked is for the application to decide, for example from GetCertificate
+- `Location`: The location of signing, or null when the signature gives none
+- `Reason`: The reason for signing, or null when the signature gives none
+- `SignerName`: The name of the signer: the common name of the signing certificate or, when the certificate has none, the name written in the signature. Null when the signature could not be read
+- `SigningTime`: The signing time written in the signature by the application that signed, or null when the signature gives none. This time comes from the clock of the signer
+- `TimestampTime`: The time given by a time stamp server, in UTC: the time of the time stamp of the signature or of the document time stamp. Null when there is no time stamp, and for a signature whose time stamp was not made for this signature or cannot be checked
+
+### Methods
+
+- `GetCertificate`: Gets the signing certificate in the DER format, or null when the signature could not be read

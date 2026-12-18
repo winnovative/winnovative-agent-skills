@@ -56,7 +56,7 @@ install one of them, for example `Winnovative.Pdf.Next.Windows`, `Winnovative.Pd
 - **`PdfGradientDirection`**: The direction of the color change of a gradient inside a shape
 - **`PdfSizeF`**: A width and a height, as a size in points
 
-This skill covers 43 types with 525 public members. `references/api.md` lists every member together with
+This skill covers 43 types with 527 public members. `references/api.md` lists every member together with
 its shipped summary. If a member name is not in that list, do not guess it.
 
 To install only the Core PDF API, reference `Winnovative.Pdf.Next.Core.Windows` (x64 and ARM64), `Winnovative.Pdf.Next.Core.Linux` (x64 and
@@ -125,7 +125,7 @@ pdfDocument.Margins = new PdfMargins(100, 100, 100, 100);
 pdfDocument.AddPage(PdfPageSize.A4, PdfPageOrientation.Landscape);
 ```
 
-`references/examples.md` has the full code of all 11 samples for this topic.
+`references/examples.md` has the full code of all 12 samples for this topic.
 
 Help page of the topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/create-pdf-documents.htm
 
@@ -177,7 +177,7 @@ PdfTextElement highlighted = new PdfTextElement(text, bodyFont)
 pdfDocument.AddText(highlighted);
 ```
 
-The 10 samples that belong to this topic are given in full in `references/examples.md`.
+The 11 samples that belong to this topic are given in full in `references/examples.md`.
 
 Help page of the topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/create-pdf-documents-with-text.htm
 
@@ -312,7 +312,7 @@ foreach (HtmlElementInfo elementInfo in htmlRenderInfo.HtmlElementsInfo.Elements
 }
 ```
 
-The 5 samples that belong to this topic are given in full in `references/examples.md`.
+The 6 samples that belong to this topic are given in full in `references/examples.md`.
 
 Help page of the topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/create-pdf-documents-with-html-content.htm
 

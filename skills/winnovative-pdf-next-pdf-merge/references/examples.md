@@ -279,7 +279,7 @@ namespace Winnovative_Next_AspNetDemo.Controllers.HTML_to_PDF
 
 Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/merge-pdf-documents.htm
 
-### Merge Documents and Pages
+### Add Documents and Pages
 
 ```csharp
 using PdfMerge pdfMerge = new PdfMerge();
@@ -296,7 +296,7 @@ int secondDocumentPage = pdfMerge.AddPdfPages(secondPdfBytes, "1,3-", null);
 byte[] mergedPdf = pdfMerge.Save();
 ```
 
-### Keep the Fields Separate and Add Bookmarks
+### Form Fields and Bookmarks
 
 ```csharp
 pdfMerge.KeepFieldsSeparate = true;
@@ -305,7 +305,7 @@ pdfMerge.Bookmarks.Add("First document", firstDocumentPage, PdfLinkPageLocation.
 pdfMerge.Bookmarks.Add("Second document", secondDocumentPage, PdfLinkPageLocation.FitPage());
 ```
 
-### Set the Open Action and a Footer
+### Properties of the Merged Document
 
 ```csharp
 pdfMerge.PdfDocumentInfo.Title = "Merged Document";
@@ -315,6 +315,23 @@ PdfHtmlTemplate footer = pdfMerge.AddHtmlTemplate(0, 0, 300, 30,
     "<div style=\"font-family: Arial; font-size: 10px;\">Page {page_number} of {total_pages}</div>", null);
 footer.HorizontalAlign = PdfTemplateHorizontalAlign.Center;
 footer.VerticalAlign = PdfTemplateVerticalAlign.Bottom;
+```
+
+### Keep the Properties and the Attached Files of the Merged Documents
+
+```csharp
+using PdfMerge pdfMerge = new PdfMerge();
+
+// The title, the author, the viewer preferences and the open action of the first document
+pdfMerge.KeepFirstDocumentProperties = true;
+
+// The files attached to the merged documents
+pdfMerge.KeepSourceAttachments = true;
+
+pdfMerge.AddPdf(firstPdfBytes);
+pdfMerge.AddPdf(secondPdfBytes);
+
+byte[] mergedPdf = pdfMerge.Save();
 ```
 
 ### Code Sample - Merge PDF Documents

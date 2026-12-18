@@ -1,6 +1,6 @@
 ---
 name: winnovative-pdf-next-security-signatures
-description: "Secure and digitally sign PDF files with Winnovative PDF Next: encryption, passwords and permissions; PAdES signatures of level B-B, B-T, B-LT or B-LTA that embed revocation data, where the key is in a PFX file, in a Windows store certificate, on a smartcard or USB token, or inside a hardware security module or cloud key service; long-term validation, signatures on existing PDFs, one signature field per signer, signature appearance and certification levels."
+description: "Secure and digitally sign PDF files with Winnovative PDF Next: encryption, passwords and permissions; PAdES signatures of level B-B, B-T, B-LT or B-LTA that embed revocation data, where the key is in a PFX file, in a Windows store certificate, on a smartcard or USB token, or inside a hardware security module or cloud key service; long-term validation, signatures on existing PDFs, one signature field per signer, signature appearance and certification levels; how the signatures of an existing PDF are read and how to tell that the signed content is unchanged."
 ---
 
 # Winnovative PDF Next: digital signatures, passwords, permissions and encryption
@@ -26,8 +26,9 @@ The types live in the `Winnovative.Pdf.Next` namespace. Add a single NuGet packa
 - **`IExternalDigitalSignature`**: Interface to implement when the private key must stay outside the application process and the signature value is computed elsewhere, as with a hardware security module...
 - **`PdfLongTermValidationOptions`**: Settings that AddLongTermValidation reads when it puts long-term validation data into the signatures of a PDF document. If TimestampServerUrl has a value, a document...
 - **`PdfSignatureField`**: A signature field added empty to a document page. A digital signature that carries the same field name signs it later. A form that has a field for...
+- **`PdfSignatureDetails`**: A digital signature or a document time stamp found in an existing PDF document, given by GetSignatures of the editor
 
-This skill covers 10 types with 66 public members. `references/api.md` lists all of them together with
+This skill covers 11 types with 78 public members. `references/api.md` lists all of them together with
 their shipped summaries. If a member name is missing from that file, it must not be guessed.
 
 If neither `EncryptionAlgorithm` nor `KeySize` is assigned, the defaults depend on the PDF version. A PDF 1.x document gets RC4
@@ -142,6 +143,34 @@ Read the whole topic at https://www.winnovative-software.com/help/winnovative-pd
 - Digitally Signing a PDF Generated from HTML: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/digitally-sign-the-generated-pdf.htm
 - Signing an Existing PDF Document: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/digitally-sign-existing-pdf.htm
 - Signature Fields Created from HTML Elements: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/add-signature-fields-from-html-elements.htm
+
+## Signatures that an existing PDF already has
+
+The digital signatures and the document time stamps of an existing PDF document are listed by `PdfEditor.GetSignatures`, oldest first, each as a `PdfSignatureDetails` object. When `IsIntact` is true, nothing in the content covered by the signature changed after it was signed. When `CoversWholeDocument` is true, the signature covers the entire file. No check is made on the signing certificate. Your application decides if it is trusted, if it was valid when the document was signed and if it was revoked; `GetCertificate` hands it over in DER format for that purpose. The rest of the description is in `SignerName`, `SigningTime`, `TimestampTime`, `Reason`, `Location` and `FieldName`.
+
+### What Is Verified and What Is Not
+
+```csharp
+using PdfEditor pdfEditor = new PdfEditor(inputPdfBytes, null);
+
+foreach (PdfSignatureDetails signature in pdfEditor.GetSignatures())
+{
+    string kind = signature.IsDocumentTimestamp ? "Time stamp" : "Signature of " + signature.SignerName;
+    Console.WriteLine("{0}: intact {1}, covers the whole document {2}", kind, signature.IsIntact, signature.CoversWholeDocument);
+
+    // The certificate is not verified by the library: check its chain and its revocation in your application
+    byte[] certificateBytes = signature.GetCertificate();
+    if (certificateBytes != null)
+    {
+        X509Certificate2 certificate = new X509Certificate2(certificateBytes);
+        Console.WriteLine("Certificate valid until {0}", certificate.NotAfter);
+    }
+}
+```
+
+The 2 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/read-digital-signatures-of-pdf.htm
 
 ## Rules common to all samples in this skill
 

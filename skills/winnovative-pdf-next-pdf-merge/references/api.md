@@ -7,7 +7,7 @@ Every public member of the types below is listed; the summaries are the shipped 
 
 Reference: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/T_Winnovative_Pdf_Next_PdfMerge.htm
 
-Merges PDF documents, or selected pages of them, blank pages and images into a single PDF document. The form fields, bookmarks, annotations, internal links and scripts of the merged documents are kept. The merged documents can be password protected
+Merges PDF documents, or selected pages of them, blank pages and images into a single PDF document. The form fields, bookmarks, annotations, internal links and scripts of the merged documents are kept. The merged documents can be password protected. When all the merged documents are PDF/A documents of the second, third or fourth part (the second and the third part can be merged together) whose output profiles have the same color model, the result is a PDF/A document too, unless it is password protected or signed, blank pages, image pages, HTML templates, annotations, attached files or an open action were added to it, or the attached files of the merged documents were kept
 
 ### Properties
 
@@ -15,6 +15,8 @@ Merges PDF documents, or selected pages of them, blank pages and images into a s
 - `DigitalSignature`: The digital signature to apply to generated PDF document
 - `Flatten`: A flag indicating if the merged PDF is flattened: the form fields become static page content and the form is removed from the document. The default value is false
 - `KeepFieldsSeparate`: A flag indicating if the form fields with the same name coming from different documents are kept as separate fields. When true, the fields of a document whose names were already used by a previous document are renamed with a numeric suffix and keep their own values. When false, they become a single field with the value of the first document and the widgets in all the documents. The default value is true
+- `KeepFirstDocumentProperties`: A flag indicating if the merged document takes the document properties (title, author, subject, keywords, creator, language, creation date), the viewer preferences and the open action of the first merged document. A document property set on this object replaces the one of the first document; viewer preferences changed on this object and an open action set on this object replace those of the first document as a whole. An open action that goes to a page is kept only when the first document is merged with all its pages. The default value is false
+- `KeepSourceAttachments`: A flag indicating if the files attached to the merged documents are kept in the merged document, before the files added with AddFileAttachment. A file is kept with its name, description, MIME type and relationship; when two documents attach files with the same name, both are kept. The default value is false
 - `KeepSourceBookmarks`: A flag indicating if the bookmarks of the merged documents are kept in the merged document, with their destinations moved to the pages of the merged document. The default value is true
 - `OpenAction`: The action executed by the viewer when the merged document is opened: go to a page at a given location and zoom, go to a named destination, run JavaScript, a viewer action or open a web address. When null, the merged document has no open action. The default is null
 - `PageCount`: The number of pages of the merged document

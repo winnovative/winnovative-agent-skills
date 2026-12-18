@@ -7,7 +7,7 @@ Every public member of the types below is listed; the summaries are the shipped 
 
 Reference: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/T_Winnovative_Pdf_Next_PdfSplit.htm
 
-Extracts pages from a PDF document into new PDF documents: a range of pages, the pages selected by page ranges, the document split in parts of a given number of pages, or the document without some of its pages. The extracted pages keep their form fields, annotations, bookmarks and scripts. The loaded document can be password protected
+Extracts pages from a PDF document into new PDF documents: a range of pages, the pages selected by page ranges, the document split in parts of a given number of pages, or the document without some of its pages. The extracted pages keep their form fields, annotations, bookmarks and scripts. The loaded document can be password protected. The documents extracted from a PDF/A document of the second, third or fourth part are PDF/A documents too, unless they are password protected
 
 ### Properties
 
@@ -27,4 +27,5 @@ Extracts pages from a PDF document into new PDF documents: a range of pages, the
 - `RemovePages`: Creates a new PDF document with all the pages except the ones selected by page ranges
 - `SplitByPageCount`: Splits the document into consecutive parts with a given number of pages. The last part holds the remaining pages
 - `SplitByPageCountToFiles`: Splits the document into consecutive parts with a given number of pages, saved to files. The last part holds the remaining pages
-- `SplitByPageRanges`: Splits the document into parts, each part holding the pages selected by one page ranges text
+- `SplitByPageRanges`: Splits the document into parts, each part holding the pages selected by one entry of the page ranges
+- `SplitByPageRangesAsync`: Asynchronously splits the document into parts, each part holding the pages selected by one entry of the page ranges. Do not use this object for another operation until the task completes

@@ -17,7 +17,7 @@ such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnova
 - **`PdfPageOrientation`**: An enumeration of the orientations that the pages of a PDF document can have
 - **`PdfMargins`**: A class for the document margins that PDF pages use
 
-This skill covers 4 types with 45 public members. `references/api.md` holds the full list of members
+This skill covers 4 types with 47 public members. `references/api.md` holds the full list of members
 together with their shipped summaries. Never guess a member name that is missing from that list.
 
 For a letterhead or a cover, set `PdfDocumentOptions.FirstPageTopMargin` to a top margin, in points, that applies to the

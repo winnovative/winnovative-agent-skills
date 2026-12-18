@@ -15,7 +15,7 @@ The types live in the `Winnovative.Pdf.Next` namespace. Add a single NuGet packa
 - **`PdfMerge`**: Builds a single PDF document out of images, blank pages and PDF documents or chosen pages from them. Kept are the form fields, bookmarks, annotations, internal ...
 - **`PdfMergeInfo`**: The PdfMerge class exposes an object of this type. It reports details, for example how many pages were produced in total and how many pages came from each...
 
-This skill covers 2 types with 39 public members. `references/api.md` lists all of them together with
+This skill covers 2 types with 41 public members. `references/api.md` lists all of them together with
 their shipped summaries. If a member name is missing from that file, it must not be guessed.
 
 | What to do | Member to use |
@@ -83,9 +83,13 @@ footer.HorizontalAlign = PdfTemplateHorizontalAlign.Center;
 footer.VerticalAlign = PdfTemplateVerticalAlign.Bottom;
 ```
 
-The 4 samples for this topic are given in full in `references/examples.md`.
+The 5 samples for this topic are given in full in `references/examples.md`.
 
 Read the whole topic at https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/merge-pdf-documents.htm
+
+## Document properties and attached files of the sources
+
+Set `PdfMerge.KeepFirstDocumentProperties` when the result of the merge should carry the document properties, the viewer preferences and the open action of the first source; any document property assigned on the `PdfMerge` object wins over the one of that first source. Set `PdfMerge.KeepSourceAttachments`, false by default, when the files attached to the sources must be preserved. They are placed ahead of the files added through `AddFileAttachment`.
 
 ## Rules common to all samples in this skill
 

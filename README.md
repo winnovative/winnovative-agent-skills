@@ -29,13 +29,13 @@ An assistant that has not read the API of a library fills the gaps with names th
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | The general instructions. Codex, Gemini CLI, the Copilot coding agent, Cursor and other tools read this file |
 | [`CLAUDE.md`](CLAUDE.md) | What Claude Code opens first; it sends the reader to `AGENTS.md` |
-| [`skills/`](skills) | 45 **Agent Skills**, each a `SKILL.md` with a `references/` folder, one for each kind of task |
+| [`skills/`](skills) | 48 **Agent Skills**, each a `SKILL.md` with a `references/` folder, one for each kind of task |
 | [`.claude-plugin/`](.claude-plugin) | The plugin manifest for Claude Code, so one command installs all the skills |
 | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | The instructions for GitHub Copilot, in Chat and in the coding agent |
 | [`.cursor/rules/`](.cursor/rules), [`.windsurf/rules/`](.windsurf/rules) | The rule files of Cursor and Windsurf |
 | [`llms.txt`](llms.txt), [`llms-full.txt`](llms-full.txt) | The index and the whole text, for tools that read llms.txt |
 
-### The 45 skills
+### The 48 skills
 
 | Skill | Use it for |
 |---|---|
@@ -55,17 +55,20 @@ An assistant that has not read the API of a library fills the gaps with names th
 | **winnovative-pdf-next-pdf-inspect** | Inspect an existing PDF with Winnovative PDF Next before you process it |
 | **winnovative-pdf-next-pdf-merge** | Merge PDF files in .NET using PdfMerge from Winnovative PDF Next |
 | **winnovative-pdf-next-pdf-split** | Split existing PDF documents and extract their pages in .NET using PdfSplit from Winnovative PDF Next |
+| **winnovative-pdf-next-pdf-optimize** | Make existing PDF files smaller in .NET using PdfOptimizer from Winnovative PDF Next |
 | **winnovative-pdf-next-pdf-annotations** | Annotate generated or existing PDFs with Winnovative PDF Next |
 | **winnovative-pdf-next-pdf-attachments** | Attach files to a PDF using Winnovative PDF Next |
 | **winnovative-pdf-next-pdf-forms** | Handle interactive PDF forms with Winnovative PDF Next |
 | **winnovative-pdf-next-pdf-redaction** | Redact existing PDF documents for good in .NET with the Winnovative PDF Next PdfRedactor |
 | **winnovative-pdf-next-fonts** | Use fonts in PDF documents made with Winnovative PDF Next |
 | **winnovative-pdf-next-pdf-standards** | Generate PDF documents that comply with standards using Winnovative PDF Next |
+| **winnovative-pdf-next-pdf-to-pdfa** | Bring existing PDF documents to PDF/A in .NET using PdfStandardConverter from Winnovative PDF Next |
 | **winnovative-pdf-next-pdf-tagging** | Make existing PDF documents accessible in .NET with the Winnovative PDF Next PdfTagger |
 | **winnovative-pdf-next-electronic-invoices** | Create electronic invoices in Factur-X, ZUGFeRD and XRechnung form and Order-X electronic orders with Winnovative PDF Next |
 | **winnovative-pdf-next-security-signatures** | Secure and digitally sign PDF files with Winnovative PDF Next |
 | **winnovative-pdf-next-pdf-metadata** | Control the description stored in a PDF document and the way viewers open it with Winnovative PDF Next |
 | **winnovative-pdf-next-pdf-processor** | Read content out of existing PDF documents using the PDF Processor of Winnovative PDF Next |
+| **winnovative-pdf-next-pdf-print** | Send PDF documents to a system printer without any dialog from .NET code using PdfPrinter from Winnovative PDF Next, on Windows, Linux and macOS |
 | **winnovative-licensing** | Set the license key of Winnovative PDF Next in a .NET application, learn what demo mode and its watermark are, and find the place for the key in services and web applications. |
 | **winnovative-pdf-next-deployment** | Set up and ship Winnovative PDF Next |
 | **winnovative-pdf-next-docker** | Deploy Winnovative PDF Next inside Docker containers for Linux and Windows |
@@ -120,7 +123,7 @@ Put a copy of `.cursor/rules/winnovative-pdf-next.mdc` in the `.cursor/rules/` f
 Copy `AGENTS.md` to the root of your repository (for Windsurf copy `.windsurf/rules/winnovative-pdf-next.md`). A tool that follows the AGENTS.md convention reads the file with no configuration.
 
 ### ChatGPT, Gemini, other chats
-Send `llms-full.txt`, or one `SKILL.md`, as the first message, or set it as the instructions of a project. The file is plain Markdown of about 55,000 words. When you have one task, the `SKILL.md` of that task is enough.
+Send `llms-full.txt`, or one `SKILL.md`, as the first message, or set it as the instructions of a project. The file is plain Markdown of about 59,000 words. When you have one task, the `SKILL.md` of that task is enough.
 
 ## Check that it works
 Give your assistant this request: *"Convert this HTML string to an A4 PDF with Winnovative PDF Next and add a footer with page numbers."* In a correct answer you find `Winnovative.Pdf.Next`, `Licensing.LicenseKey`, either the A4 layout of a new converter or `FitBrowserWindowToPage(PdfPageSize.A4)`, and `PdfHtmlFooter.Html` with `{page_number}` / `{total_pages}`.

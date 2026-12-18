@@ -79,3 +79,23 @@ Relationship between an attached file and the host PDF document, per PDF/A-3 and
 - `Source`: The attached file is the source data the PDF was derived from (for example, an XML invoice for an invoice PDF). Common for e-invoicing workflows such as ZUGFeRD and Factur-X
 - `Supplement`: The attached file is supplementary material (for example, additional documentation referenced from the PDF)
 - `Unspecified`: Relationship is not specified. Default value, used for documents that do not target PDF/A-3 or PDF/A-4f
+
+## PdfEmbeddedFile
+
+Reference: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/T_Winnovative_Pdf_Next_PdfEmbeddedFile.htm
+
+A file attached to an existing PDF document, as returned by the GetEmbeddedFiles method of the PDF editor. The content of the file can be read while the editor is open, before the document is saved
+
+### Properties
+
+- `Description`: The description of the file, or null when the file has no description
+- `FileName`: The name of the file, including the extension
+- `InAttachmentsPanel`: True when the file is listed in the Attachments panel of the PDF viewers
+- `MimeType`: The MIME type of the file, or null when the document does not give it
+- `PageNumber`: The number of the first page where the file is attached as an icon, or 0 when the file is not attached to a page
+- `Relationship`: The relationship between the file and the document. It is Unspecified when the document does not give it
+
+### Methods
+
+- `GetData`: Gets the content of the file
+- `SaveToFile`: Saves the content of the file to a file on disk

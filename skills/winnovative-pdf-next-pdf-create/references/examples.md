@@ -6,14 +6,12 @@ Every code sample of the documentation topics behind this skill, complete and in
 
 Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/create-pdf-documents.htm
 
-### Create a PDF Document with Default Settings
+### Create, Render Elements and Save PDF Documents
 
 ```csharp
 // Create a new PDF document with the default settings
 using PdfDocument pdfDocument = new PdfDocument();
 ```
-
-### Create a PDF Document with Custom Settings
 
 ```csharp
 PdfDocumentCreateSettings pdfCreateSettings = new PdfDocumentCreateSettings()
@@ -27,14 +25,12 @@ PdfDocumentCreateSettings pdfCreateSettings = new PdfDocumentCreateSettings()
 using PdfDocument pdfDocument = new PdfDocument(pdfCreateSettings);
 ```
 
-### Add a New PDF Page
+### Add New PDF Pages
 
 ```csharp
 // Add a new PDF page with current settings
 pdfDocument.AddPage();
 ```
-
-### Add a New PDF Page with Updated Settings
 
 ```csharp
 // The margins of the pages added next
@@ -44,7 +40,15 @@ pdfDocument.Margins = new PdfMargins(100, 100, 100, 100);
 pdfDocument.AddPage(PdfPageSize.A4, PdfPageOrientation.Landscape);
 ```
 
-### Save the PDF Document to a File
+```csharp
+// A page of 210 x 297 mm given in points with decimals
+PdfPageSize exactA4 = new PdfPageSize(595.28f, 841.89f);
+pdfDocument.AddPage(exactA4, PdfPageOrientation.Portrait);
+
+float pageWidth = exactA4.WidthF;
+```
+
+### Save the PDF Document
 
 ```csharp
 string outputPath = Path.Combine(outputDir, "GeneratedDocument.pdf");
@@ -53,33 +57,25 @@ string outputPath = Path.Combine(outputDir, "GeneratedDocument.pdf");
 pdfDocument.SaveToFile(outputPath);
 ```
 
-### Save the PDF Document to Memory
-
 ```csharp
 // Save the document to a memory buffer
 byte[] pdfBytes = pdfDocument.Save();
 ```
 
-### Asynchronously Save the PDF Document to a File
-
 ```csharp
 await pdfDocument.SaveToFileAsync(outputPath);
 ```
-
-### Asynchronously Save the PDF Document to Memory
 
 ```csharp
 byte[] pdfBytes = await pdfDocument.SaveAsync();
 ```
 
-### Save and Dispose Automatically
+### Dispose the PdfDocument
 
 ```csharp
 // Save will dispose the document automatically
 byte[] buffer = pdfDocument.Save();
 ```
-
-### Manual Dispose
 
 ```csharp
 PdfDocument pdfDocument = new PdfDocument();
@@ -337,7 +333,7 @@ namespace Winnovative_Next_AspNetDemo.Controllers.PDF_Creator
 
 Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/create-pdf-documents-with-text.htm
 
-### Create a standard PDF font
+### Create a PDF Font
 
 ```csharp
 // Bold italic green Courier at 16 points
@@ -346,8 +342,6 @@ PdfFont fontCourier = PdfFontManager.CreateStandardFont(
     PdfFontStyle.Bold | PdfFontStyle.Italic,
     PdfColor.Green);
 ```
-
-### Create a Unicode TrueType PDF font (two-step)
 
 ```csharp
 string fontFilePath = Path.Combine(fontsPath, "DejaVuSerif.ttf");
@@ -361,7 +355,7 @@ PdfFont trueTypeFont = PdfFontManager.CreateFont(
     PdfFontStyle.Normal, PdfColor.Black);
 ```
 
-### Create a text element at a specific position
+### Create the Text Element
 
 ```csharp
 PdfTextElement pdfText = new PdfTextElement("The text element string", fontCourier)
@@ -371,7 +365,7 @@ PdfTextElement pdfText = new PdfTextElement("The text element string", fontCouri
 };
 ```
 
-### Yellow highlight band
+### Background Highlight
 
 ```csharp
 PdfTextElement highlighted = new PdfTextElement(text, bodyFont)
@@ -383,7 +377,7 @@ PdfTextElement highlighted = new PdfTextElement(text, bodyFont)
 pdfDocument.AddText(highlighted);
 ```
 
-### Render text and update the layout cursor
+### Render the Text Element
 
 ```csharp
 PdfTextRenderInfo textRenderInfo = pdfDocument.AddText(pdfText);
@@ -392,7 +386,7 @@ PdfTextRenderInfo textRenderInfo = pdfDocument.AddText(pdfText);
 crtYPos = (int)textRenderInfo.LastPageRectangle.Bounds.Bottom + ySeparator;
 ```
 
-### Continue text on the next page and draw a border per page
+### Continue Rendering on the Next Page
 
 ```csharp
 PdfTextElement pdfText1 = new PdfTextElement(alfabetString, trueTypeFont)
@@ -419,7 +413,7 @@ pdfText1.OnAfterPageRender = info =>
 pdfDocument.AddText(pdfText1);
 ```
 
-### Render right-to-left Arabic text
+### Text Direction
 
 ```csharp
 string rtlFontFilePath = Path.Combine(fontsPath, "NotoSansArabic-Regular.ttf");
@@ -442,7 +436,7 @@ PdfTextElement pdfTextRtl = new PdfTextElement(rtlString, rtlTrueTypeFont)
 pdfDocument.AddText(pdfTextRtl);
 ```
 
-### Set the Line Spacing and Add the Page Numbers
+### Line Spacing, Rendered Pages and Page Numbers
 
 ```csharp
 PdfTextElement multipage = new PdfTextElement(longText, bodyFont)
@@ -467,9 +461,17 @@ footerTemplate.AddText(new PdfTextElement("Page {page_number} of {total_pages}",
     PageNumberOffset = 0,
     TotalPagesOffset = 0
 });
+
+// A text typed by a user is written exactly as given, without replacing the placeholders
+pdfDocument.AddText(new PdfTextElement(userComment, bodyFont)
+{
+    X = 0,
+    Y = crtYPos,
+    ReplacePagePlaceholders = false
+});
 ```
 
-### Embed the Font
+### Font Embedding
 
 ```csharp
 PdfBaseFont subsetFont = PdfFontManager.CreateBaseFont(fontFilePath);
@@ -477,11 +479,26 @@ PdfBaseFont fullFont = PdfFontManager.CreateBaseFont(fontFilePath, false);
 PdfBaseFont latinFont = PdfFontManager.CreateBaseFont(fontFilePath, false, new[] { PdfUnicodeRanges.BasicLatin });
 ```
 
+### Check that a Font Has the Characters of a Text
+
+```csharp
+PdfFont font = PdfFontManager.CreateStandardFont(PdfStandardFont.Helvetica, 12f);
+
+string missing = font.GetMissingCharacters(customerName);
+if (missing.Length > 0)
+{
+    // The standard font does not have some characters, for example Greek or Cyrillic letters
+    font = PdfFontManager.CreateFont(baseFont, 12f, PdfFontStyle.Normal, PdfColor.Black);
+}
+
+pdfDocument.AddText(new PdfTextElement(customerName, font) { X = 0, Y = crtYPos });
+```
+
 ### Code Sample - Create PDF Documents with Text Elements
 
 ```csharp
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Hosting;
@@ -1975,7 +1992,7 @@ namespace Winnovative_Next_AspNetDemo.Controllers.PDF_Creator
 
 Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/create-pdf-documents-with-html-content.htm
 
-### Render HTML Content in the Document
+### Position and Width
 
 ```csharp
 PdfHtmlElement htmlElement = new PdfHtmlElement(htmlString, baseUrl)
@@ -1991,14 +2008,26 @@ PdfHtmlRenderInfo htmlRenderInfo = pdfDocument.AddHtml(htmlElement);
 crtYPos = htmlRenderInfo.LastPageRectangle.Bounds.Bottom + 15;
 ```
 
-### Set the Converter of the Element
+```csharp
+PdfHtmlElement sideNote = new PdfHtmlElement("<p style=\"font-size: 12px\">A note in a narrow column</p>", null)
+{
+    X = 0,
+    Y = crtYPos,
+    Width = 200,
+    // A browser window as wide as the element, with the 12px text drawn at 9 points
+    LayoutAtElementWidth = true
+};
+pdfDocument.AddHtml(sideNote);
+```
+
+### Converter Settings
 
 ```csharp
 htmlElement.Converter.MediaType = "print";
 htmlElement.Converter.PdfDocumentOptions.GenerateDocumentOutline = true;
 ```
 
-### Table of Contents of a Document
+### Table of Contents
 
 ```csharp
 pdfDocument.TableOfContents.Enabled = true;
@@ -2009,7 +2038,7 @@ pdfDocument.AddHtml(new PdfHtmlElement(secondHtml, null));
 byte[] pdf = pdfDocument.Save();
 ```
 
-### Retrieve the Positions of the HTML Elements
+### Positions of the HTML Elements
 
 ```csharp
 htmlElement.HtmlElementsInfoSelector = "h1, h2";

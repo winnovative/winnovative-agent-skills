@@ -426,7 +426,7 @@ htmlToPdfConverter.PdfDocumentOptions.TableOfContents.UseBrowserMode = true;
 """;
 ```
 
-### Count the Start Pages and Set the Page Numbers Font
+### Count the Start Pages and the Page Numbers Font
 
 ```csharp
 htmlToPdfConverter.PdfDocumentOptions.TableOfContents.CountTocPages = true;

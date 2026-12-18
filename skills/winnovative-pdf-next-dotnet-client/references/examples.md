@@ -30,3 +30,18 @@ converter.ConvertUrlToFile("https://www.winnovative-software.com", "page.pdf");
 byte[] pdf = converter.ConvertHtml(
     "<h1>Hello World</h1>", "https://www.winnovative-software.com");
 ```
+
+### Convert a Page That Lives on Your Computer
+
+```csharp
+var converter = new HtmlToPdfConverter { SendLocalResources = true };
+converter.ConvertUrlToFile(@"C:\site\index.html", "Site.pdf");
+```
+
+### Optimize, Archive and Inspect PDF Documents
+
+```csharp
+var optimizer = new PdfOptimizer();
+optimizer.OptimizeToFile("Merged.pdf", "Merged_Small.pdf", null);
+Console.WriteLine($"{optimizer.Result.OriginalSize} bytes reduced to {optimizer.Result.OptimizedSize} bytes");
+```

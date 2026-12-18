@@ -39,6 +39,13 @@ const pdf = await converter.convertHtml(
     "<h1>Hello World</h1>", "https://www.winnovative-software.com");
 ```
 
+### Convert a Page That Lives on Your Computer
+
+```javascript
+const converter = new HtmlToPdfConverter({ sendLocalResources: true });
+await converter.convertUrlToFile("/home/user/site/index.html", "site.pdf");
+```
+
 ### Convert Word, Excel, RTF and Markdown to PDF
 
 ```javascript
@@ -86,6 +93,14 @@ const tagger = new PdfTagger("report.pdf");
 tagger.language = "en-US";
 await tagger.autoTag();
 await tagger.saveToFile("report-tagged.pdf");
+```
+
+### Optimize, Archive and Inspect PDF Documents
+
+```javascript
+const optimizer = new PdfOptimizer();
+await optimizer.optimizeToFile("merged.pdf", "merged-small.pdf");
+console.log(optimizer.result.originalSize, optimizer.result.optimizedSize);
 ```
 
 ### Asynchronous Methods

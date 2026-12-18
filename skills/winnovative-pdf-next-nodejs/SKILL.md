@@ -1,6 +1,6 @@
 ---
 name: winnovative-pdf-next-nodejs
-description: "Integrate Winnovative PDF Next into a Node.js application: installing the npm package, configuring the connection to the Self-hosted Service, turning HTML, Word and Markdown into PDF and HTML into Markdown or an image, how to create, edit, merge and split PDF documents, text extraction, PDF to images, redaction, PDF tagging, working with promises and handling errors."
+description: "Integrate Winnovative PDF Next into a Node.js application: installing the npm package, configuring the connection to the Self-hosted Service, turning HTML, Word and Markdown into PDF and HTML into Markdown or an image, how to create, edit, merge and split PDF documents, text extraction, PDF to images, redaction, PDF tagging, working with promises and handling errors; also how to make a PDF smaller and how to bring it to PDF/A."
 ---
 
 # Winnovative PDF Next from Node.js
@@ -27,9 +27,9 @@ import { mkdir, readFile } from "node:fs/promises";
 import {
     WinnovativeNextClientError, WinnovativeNextSourcePdfError, HtmlToImageConverter,
     HtmlToMarkdownConverter, HtmlToPdfConverter, MarkdownToPdfConverter, PdfDocument,
-    PdfEditor, PdfFontManager, PdfMerge, PdfPageSize, PdfRedactor, PdfSplit, PdfTagger,
-    PdfToImageConverter, PdfToMarkdownConverter, PdfToTextConverter, ServiceConnection,
-    WordToPdfConverter,
+    PdfEditor, PdfFontManager, PdfMerge, PdfOptimizer, PdfPageSize, PdfRedactor, PdfSplit,
+    PdfStandardConverter, PdfTagger, PdfToImageConverter, PdfToMarkdownConverter,
+    PdfToTextConverter, ServiceConnection, WordToPdfConverter,
 } from "@winnovative/next-client";
 ```
 
@@ -173,6 +173,21 @@ await tagger.autoTag();
 await tagger.saveToFile("created-tagged.pdf");
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```javascript
+const optimizer = new PdfOptimizer();
+await optimizer.optimizeToFile("merged.pdf", "merged-small.pdf");
+const saved = (optimizer.result?.originalSize ?? 0) - (optimizer.result?.optimizedSize ?? 0);
+```
+
+```javascript
+const archiver = new PdfStandardConverter({ pdfStandard: "PdfA2b" });
+await archiver.convertToFile("created.pdf", "created-archive.pdf");
+const issues = archiver.result?.remainingIssues ?? [];
+```
+
 ## Promises
 A promise is what you get back from any method that makes a call to the service. Await those calls.
 
@@ -215,13 +230,14 @@ Code does not set the license key, the font registration, or the access that the
 - An enumeration member is a string spelled as in .NET, for example `"Landscape"`, `"Helvetica"` or `"Png"`.
 - Startup is the one place where the connection is set. Keep licensing calls out of the code and do not make up an API key. If the service uses a key, read it from the environment.
 - Option names, meanings and default values match the .NET library. To translate a C# sample from another skill, apply the table above.
+- Keep the service at the version of the library. An older service has no knowledge of operations introduced later, for instance the size reduction and the PDF/A conversion that came with 21.4.
 - Member names are never guessed. A member that is missing from these samples and from `references/examples.md` must be looked up in the [Node.js library API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-nodejs/index.html) and linked.
 
 See the docs: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-nodejs.htm, https://www.winnovative-software.com/help/winnovative-pdf-next-client-nodejs/index.html
 
 ## Getting Started with Winnovative PDF Next in Node.js
 
-This topic has 11 samples, and `references/examples.md` contains them all in full.
+This topic has 13 samples, and `references/examples.md` contains them all in full.
 
 Complete topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-nodejs.htm
 

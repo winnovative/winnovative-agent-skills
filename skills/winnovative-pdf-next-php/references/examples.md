@@ -40,6 +40,14 @@ $pdf = $converter->convertHtml(
     '<h1>Hello World</h1>', 'https://www.winnovative-software.com');
 ```
 
+### Convert a Page That Lives on Your Computer
+
+```php
+$converter = new HtmlToPdfConverter();
+$converter->sendLocalResources = true;
+$converter->convertUrlToFile('/home/user/site/index.html', 'site.pdf');
+```
+
 ### Convert Word, Excel, RTF and Markdown to PDF
 
 ```php
@@ -89,6 +97,14 @@ $tagger = PdfTagger::fromFile('report.pdf');
 $tagger->language = 'en-US';
 $tagger->autoTag();
 $tagger->saveToFile('report-tagged.pdf');
+```
+
+### Optimize, Archive and Inspect PDF Documents
+
+```php
+$optimizer = new PdfOptimizer();
+$optimizer->optimizeFileToFile('merged.pdf', 'merged-small.pdf');
+echo $optimizer->getResult()->optimizedSize;
 ```
 
 ### Documents and Files

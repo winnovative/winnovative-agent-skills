@@ -1,6 +1,6 @@
 ---
 name: winnovative-pdf-next-java
-description: "Call Winnovative PDF Next from Java code: adding the library from Maven Central, connecting to the Self-hosted Service, converting HTML, Word and Markdown to PDF and HTML to Markdown or to an image, then creating, editing, merging and splitting PDF documents, extracting text, rendering PDF to images, redaction, PDF tagging, asynchronous calls and error handling."
+description: "Call Winnovative PDF Next from Java code: adding the library from Maven Central, connecting to the Self-hosted Service, converting HTML, Word and Markdown to PDF and HTML to Markdown or to an image, then creating, editing, merging and splitting PDF documents, extracting text, rendering PDF to images, redaction, PDF tagging, asynchronous calls and error handling; also how to make a PDF smaller and how to bring it to PDF/A."
 ---
 
 # Winnovative PDF Next for Java applications
@@ -16,14 +16,14 @@ Maven Central hosts the library as one jar that has no dependencies. Java 8 is t
 <dependency>
     <groupId>com.winnovative-software</groupId>
     <artifactId>winnovative-next-client</artifactId>
-    <version>21.1.0</version>
+    <version>21.4.1</version>
 </dependency>
 ```
 
 For a Gradle project, the dependencies get this line:
 
 ```groovy
-implementation 'com.winnovative-software:winnovative-next-client:21.1.0'
+implementation 'com.winnovative-software:winnovative-next-client:21.4.1'
 ```
 
 You find the classes in the `com.winnovative.next.client` package.
@@ -187,6 +187,22 @@ try (PdfTagger tagger = new PdfTagger("created.pdf")) {
 }
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```java
+PdfOptimizer optimizer = new PdfOptimizer();
+optimizer.optimizeToFile("merged.pdf", "merged-small.pdf");
+long saved = optimizer.getResult().getOriginalSize() - optimizer.getResult().getOptimizedSize();
+```
+
+```java
+PdfStandardConverter archiver = new PdfStandardConverter();
+archiver.setPdfStandard(PdfStandard.PdfA2b);
+archiver.convertToFile("created.pdf", "created-archive.pdf");
+String[] issues = archiver.getResult().getRemainingIssues();
+```
+
 ## Asynchronous methods
 For the methods that convert and the methods that save there is a second form, asynchronous, whose name ends in `Async` and whose return type is `CompletableFuture`. A few methods that put the result in a file exist in the synchronous form only; `convertToPdfFile` of `WordToPdfConverter` is an example.
 
@@ -221,18 +237,19 @@ try {
 Do not set the license key, register fonts, or grant the converter access to local files and network hosts in the code. Each of these is configured once on the service, as the `winnovative-pdf-next-self-hosted-service` skill shows. The library offers no call for licensing. Documents are marked with a demo watermark as long as the service lacks a license key.
 
 ## What generated code must follow
-- The dependency is `com.winnovative-software:winnovative-next-client` in version `21.1.0`, and the import is `com.winnovative.next.client.*`.
+- The dependency is `com.winnovative-software:winnovative-next-client` in version `21.4.1`, and the import is `com.winnovative.next.client.*`.
 - Access a property through the getter and the setter that replace it, as in `getPdfDocumentOptions().setPdfPageSize(...)`.
 - No exception is checked. Add a catch for `WinnovativeNextClientException` at the place where the application deals with a conversion that failed.
 - Create the connection at startup and only once. Generated code contains no licensing call and no invented API key. When the service requires a key, get it from the environment.
 - Names of options, what they mean and what their defaults are all come from the .NET library. Use the table above to convert the C# samples found in the other skills.
+- Keep the service at the version of the library. An older service has no knowledge of operations introduced later, for instance the size reduction and the PDF/A conversion that came with 21.4.
 - Never guess what a member is called. If neither these samples nor `references/examples.md` show it, check the [Java library API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-java/index.html) and give the link.
 
 Documentation pages: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-java.htm, https://www.winnovative-software.com/help/winnovative-pdf-next-client-java/index.html
 
 ## Getting Started with Winnovative PDF Next in Java
 
-`references/examples.md` has all 12 samples of the topic in complete form.
+`references/examples.md` has all 14 samples of the topic in complete form.
 
 The topic in full: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-java.htm
 

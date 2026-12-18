@@ -1,6 +1,6 @@
 ---
 name: winnovative-pdf-next-pdf-redaction
-description: "Redact existing PDF documents for good in .NET with the Winnovative PDF Next PdfRedactor: delete text located by a search or a regular expression, personal data like email addresses, phone numbers, IBANs and payment card numbers, areas and entire pages, apply a fill color, an overlay text or an image, strip hidden content, metadata, scripts and attachments, use redaction annotations for a review and read the redaction result."
+description: "Redact existing PDF documents for good in .NET with the Winnovative PDF Next PdfRedactor: delete text located by a search or a regular expression, personal data like email addresses, phone numbers, IBANs and payment card numbers, areas and entire pages, apply a fill color, an overlay text or an image, strip hidden content, metadata, scripts and attachments, use redaction annotations for a review and read the redaction result; how to get the text lines and the words of a page along with their positions."
 ---
 
 # PDF redaction with Winnovative PDF Next
@@ -17,8 +17,10 @@ target, such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or 
 - **`PdfRedactionResult`**: Reports the things the redaction took out of the document. Read it from Result once the document has been saved
 - **`PdfPersonalDataTypes`**: The categories of personal data that FindPersonalData can look for. Several values can be combined
 - **`PdfTextMatch`**: One text that FindText or FindPersonalData located in a page. It carries the covered areas, an area per line, in points starting at the top left corner of th...
+- **`PdfTextLine`**: A text line of a page from GetTextLines, holding its words and its place on the page in points from the top left corner
+- **`PdfTextWord`**: A word of a text line, holding its place on the page in points from the top left corner
 
-This skill covers 5 types with 70 public members. `references/api.md` lists every member together with
+This skill covers 7 types with 82 public members. `references/api.md` lists every member together with
 its shipped summary. A member name that is missing from that file must not be guessed.
 
 ## Steps of a redaction
@@ -82,7 +84,7 @@ pdfRedactor.RedactPersonalData(PdfPersonalDataTypes.All);
 byte[] markedPdf = pdfRedactor.SaveRedactionMarks();
 ```
 
-`references/examples.md` has the full code of the 4 samples that belong to this topic.
+`references/examples.md` has the full code of the 5 samples that belong to this topic.
 
 Help page of the topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/redact-text-and-personal-data-in-pdf.htm
 
@@ -158,6 +160,50 @@ using (PdfRedactor pdfRedactor = new PdfRedactor("Document_with_Redaction_Marks.
 `references/examples.md` has the full code of the 3 samples that belong to this topic.
 
 Help page of the topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/apply-redaction-annotations-in-pdf.htm
+
+## Text lines and words of a page
+
+`PdfRedactor.GetTextLines` takes a 1-based page number and gives the text of that page as `PdfTextLine` objects, in reading order. Each line offers `Text`, `Bounds`, a `Quad` whose four corners follow the direction of the text, and `Words`. A word is a `PdfTextWord` and has the same three properties. All positions are expressed in points and start at the top left corner of the page as displayed. They can therefore be passed on to the redaction of areas, or tell you where a form or an invoice prints a value.
+
+### Get the Lines of a Page
+
+```csharp
+using PdfRedactor pdfRedactor = new PdfRedactor(inputPdfBytes, null);
+
+foreach (PdfTextLine line in pdfRedactor.GetTextLines(1))
+{
+    Console.WriteLine("{0} at ({1}, {2})", line.Text, line.Bounds.X, line.Bounds.Y);
+
+    foreach (PdfTextWord word in line.Words)
+        Console.WriteLine("    {0}: {1} x {2} points", word.Text, word.Bounds.Width, word.Bounds.Height);
+}
+```
+
+### Read the Value Next to a Label
+
+```csharp
+string invoiceNumber = null;
+
+foreach (PdfTextLine line in pdfRedactor.GetTextLines(1))
+{
+    for (int i = 0; i < line.Words.Count - 1; i++)
+    {
+        if (line.Words[i].Text == "Invoice:")
+        {
+            // The word that follows the label in reading order
+            invoiceNumber = line.Words[i + 1].Text;
+            break;
+        }
+    }
+
+    if (invoiceNumber != null)
+        break;
+}
+```
+
+The 3 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/get-text-lines-and-words-from-pdf.htm
 
 ## Rules valid for all the samples of this skill
 

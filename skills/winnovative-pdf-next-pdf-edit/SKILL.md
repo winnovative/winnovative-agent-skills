@@ -1,6 +1,6 @@
 ---
 name: winnovative-pdf-next-pdf-edit
-description: "Edit a PDF that already exists in .NET using PdfEditor from Winnovative PDF Next: place text, images, shapes, HTML content, HTML rendered as an image, pages taken from other PDFs and HTML templates on the loaded pages, then insert, move, rotate or remove pages, append blank pages, flatten and save the result. Suited to stamping, watermarking and post-processing work."
+description: "Edit a PDF that already exists in .NET using PdfEditor from Winnovative PDF Next: place text, images, shapes, HTML content, HTML rendered as an image, pages taken from other PDFs and HTML templates on the loaded pages, then insert, move, rotate or remove pages, append blank pages, flatten and save the result. Suited to stamping, watermarking and post-processing work; how the media, crop, bleed, trim and art boxes of a page are set."
 ---
 
 # Winnovative PDF Next: changing a PDF that already exists
@@ -13,8 +13,9 @@ such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnova
 ## Types in this skill
 
 - **`PdfEditor`**: Edits PDF documents that already exist. It adds HTML content, text, images and shapes, form fields and annotations, fills the form fields already present...
+- **`PdfPageBox`**: The boxes of a PDF page, each one describing an area of it
 
-This skill covers 1 type with 67 public members. `references/api.md` holds the full list of members
+This skill covers 2 types with 79 public members. `references/api.md` holds the full list of members
 together with their shipped summaries. Never guess a member name that is missing from that list.
 
 Other skills describe further work done with `PdfEditor`. Signing a document that exists, adding signature
@@ -120,7 +121,7 @@ foreach (HtmlElementInfo elementInfo in htmlRenderInfo.HtmlElementsInfo.Elements
 }
 ```
 
-The 3 samples for this topic are complete in `references/examples.md`.
+The 4 samples for this topic are complete in `references/examples.md`.
 
 Topic page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/add-html-to-existing-pdf.htm
 
@@ -240,6 +241,34 @@ pdfEditor.RemovePages("2,4-5");
 The 5 samples for this topic are complete in `references/examples.md`.
 
 Topic page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/add-insert-move-rotate-and-remove-pdf-pages.htm
+
+## Page boxes of an existing PDF
+
+A box of a page is set, or removed, with `PdfEditor.SetPageBox`. The box is named by a `PdfPageBox` value, which is `MediaBox`, `CropBox`, `BleedBox`, `TrimBox` or `ArtBox`. Give the rectangle as a `PdfRectangleF` in points. It is measured from the top left corner of the media box, with the page not yet rotated, exactly as `GetPdfPageInfo` reports the boxes. Passing null takes the box away. Page content stays as it is. The media box and the crop box of a page have to be set ahead of any content that the editor adds to that page.
+
+### Set or Remove a Box
+
+```csharp
+using PdfEditor pdfEditor = new PdfEditor(inputPdfBytes, null);
+
+PdfRectangleF mediaBox = pdfEditor.GetPdfPageInfo(1).MediaBox;
+
+// The rectangle is measured from the top left corner of the media box
+pdfEditor.SetPageBox(1, PdfPageBox.CropBox, new PdfRectangleF(0, 0, mediaBox.Width, mediaBox.Height / 2));
+
+byte[] outPdfBytes = pdfEditor.Save();
+```
+
+### Set or Remove a Box
+
+```csharp
+// The page is displayed again with its whole media box
+pdfEditor.SetPageBox(1, PdfPageBox.CropBox, null);
+```
+
+The 3 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/set-page-boxes-of-existing-pdf.htm
 
 ## Rules for all the samples in this skill
 

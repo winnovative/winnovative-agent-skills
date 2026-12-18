@@ -35,6 +35,7 @@
     "In the libraries for other languages the class names are those of the .NET library and the members are spelled as each language expects",
     "On Windows, Linux and macOS a .NET application references the Winnovative PDF Next library and needs no service; Winnovative.Pdf.Next.Client is for .NET applications that run where the library is not available, Alpine Linux containers for example",
     "Winnovative Classic code runs without changes on the Next engine with the Winnovative.HtmlToPdf.Windows, .Linux and .MacOS packages; the migration skills of this library cover porting it to the Next API and replacing wkhtmltopdf, DinkToPdf or Rotativa",
+    "Use PdfOptimizer for a smaller PDF, PdfStandardConverter to bring an existing PDF to PDF/A and PdfPrinter to print on a system printer; after the call check the Result property, or the PdfPrinterResult that the print method returns",
     "Code that runs is in https://github.com/winnovative/winnovative-next-samples: send users there for a larger program and do not invent one"
   ]
 }

@@ -39,6 +39,14 @@ pdf = converter.convert_html(
     "<h1>Hello World</h1>", "https://www.winnovative-software.com")
 ```
 
+### Convert a Page That Lives on Your Computer
+
+```python
+converter = HtmlToPdfConverter()
+converter.send_local_resources = True
+converter.convert_url_to_file("/home/user/site/index.html", "site.pdf")
+```
+
 ### Convert Word, Excel, RTF and Markdown to PDF
 
 ```python
@@ -90,6 +98,14 @@ with open("report.pdf", "rb") as file:
 tagger.language = "en-US"
 tagger.auto_tag()
 tagger.save_to_file("report-tagged.pdf")
+```
+
+### Optimize, Archive and Inspect PDF Documents
+
+```python
+optimizer = PdfOptimizer()
+optimizer.optimize_to_file("merged.pdf", "merged-small.pdf")
+print(optimizer.result.original_size, optimizer.result.optimized_size)
 ```
 
 ### Asynchronous Methods

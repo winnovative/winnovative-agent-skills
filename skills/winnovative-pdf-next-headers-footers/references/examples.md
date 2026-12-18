@@ -783,7 +783,7 @@ Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/htm
 <body style="background-color: rgba(255, 255, 255, 0.75)">
 ```
 
-### Draw the Stamp under the Content and Skip Pages
+### Stamps under the Content and the Rendering Callback
 
 ```csharp
 stamp.RenderUnderContent = true;
@@ -1039,7 +1039,7 @@ Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/htm
 <body style="background-color: rgba(255, 255, 255, 0.75)">
 ```
 
-### Save the PDF Document to a File
+### Save the Modified PDF Document
 
 ```csharp
 string outputPath = Path.Combine(outputDir, "ModifiedDocument.pdf");
@@ -1048,26 +1048,20 @@ string outputPath = Path.Combine(outputDir, "ModifiedDocument.pdf");
 pdfEditor.SaveToFile(outputPath);
 ```
 
-### Save the PDF Document to Memory
-
 ```csharp
 // Save the document to a memory buffer
 byte[] pdfBytes = pdfEditor.Save();
 ```
 
-### Asynchronously Save the PDF Document to a File
-
 ```csharp
 await pdfEditor.SaveToFileAsync(outputPath);
 ```
-
-### Asynchronously Save the PDF Document to Memory
 
 ```csharp
 byte[] pdfBytes = await pdfEditor.SaveAsync();
 ```
 
-### Draw the Stamp under the Content and Skip Pages
+### Stamps under the Content and the Rendering Callback
 
 ```csharp
 stamp.RenderUnderContent = true;
@@ -1290,6 +1284,40 @@ namespace Winnovative_Next_AspNetDemo.Controllers.PDF_Editor
             fileResult.FileDownloadName = "Stamp_with_HTML_Existing_PDF.pdf";
 
             return fileResult;
+        }
+
+        private PdfTemplateHorizontalAlign SelectedHorizontalAlign(string selectedValue)
+        {
+            switch (selectedValue)
+            {
+                case "None":
+                    return PdfTemplateHorizontalAlign.None;
+                case "Left":
+                    return PdfTemplateHorizontalAlign.Left;
+                case "Center":
+                    return PdfTemplateHorizontalAlign.Center;
+                case "Right":
+                    return PdfTemplateHorizontalAlign.Right;
+                default:
+                    return PdfTemplateHorizontalAlign.None;
+            }
+        }
+
+        private PdfTemplateVerticalAlign SelectedVerticalAlign(string selectedValue)
+        {
+            switch (selectedValue)
+            {
+                case "None":
+                    return PdfTemplateVerticalAlign.None;
+                case "Top":
+                    return PdfTemplateVerticalAlign.Top;
+                case "Center":
+                    return PdfTemplateVerticalAlign.Center;
+                case "Bottom":
+                    return PdfTemplateVerticalAlign.Bottom;
+                default:
+                    return PdfTemplateVerticalAlign.None;
+            }
         }
 
         private Stamp_with_HTML_Existing_PDF_ViewModel SetViewModel()

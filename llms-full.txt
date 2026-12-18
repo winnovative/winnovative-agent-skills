@@ -99,17 +99,20 @@ https://github.com/winnovative/winnovative-next-samples has projects that build 
 | `skills/winnovative-pdf-next-pdf-inspect` | Inspect an existing PDF with Winnovative PDF Next before you process it |
 | `skills/winnovative-pdf-next-pdf-merge` | Merge PDF files in .NET using PdfMerge from Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-split` | Split existing PDF documents and extract their pages in .NET using PdfSplit from Winnovative PDF Next |
+| `skills/winnovative-pdf-next-pdf-optimize` | Make existing PDF files smaller in .NET using PdfOptimizer from Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-annotations` | Annotate generated or existing PDFs with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-attachments` | Attach files to a PDF using Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-forms` | Handle interactive PDF forms with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-redaction` | Redact existing PDF documents for good in .NET with the Winnovative PDF Next PdfRedactor |
 | `skills/winnovative-pdf-next-fonts` | Use fonts in PDF documents made with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-standards` | Generate PDF documents that comply with standards using Winnovative PDF Next |
+| `skills/winnovative-pdf-next-pdf-to-pdfa` | Bring existing PDF documents to PDF/A in .NET using PdfStandardConverter from Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-tagging` | Make existing PDF documents accessible in .NET with the Winnovative PDF Next PdfTagger |
 | `skills/winnovative-pdf-next-electronic-invoices` | Create electronic invoices in Factur-X, ZUGFeRD and XRechnung form and Order-X electronic orders with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-security-signatures` | Secure and digitally sign PDF files with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-metadata` | Control the description stored in a PDF document and the way viewers open it with Winnovative PDF Next |
 | `skills/winnovative-pdf-next-pdf-processor` | Read content out of existing PDF documents using the PDF Processor of Winnovative PDF Next |
+| `skills/winnovative-pdf-next-pdf-print` | Send PDF documents to a system printer without any dialog from .NET code using PdfPrinter from Winnovative PDF Next, on Windows, Linux and macOS |
 | `skills/winnovative-licensing` | Set the license key of Winnovative PDF Next in a .NET application, learn what demo mode and its watermark are, and find the place for the key in services and web applications. |
 | `skills/winnovative-pdf-next-deployment` | Set up and ship Winnovative PDF Next |
 | `skills/winnovative-pdf-next-docker` | Deploy Winnovative PDF Next inside Docker containers for Linux and Windows |
@@ -268,7 +271,7 @@ such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnova
 - **`PdfPageOrientation`**: An enumeration of the orientations that the pages of a PDF document can have
 - **`PdfMargins`**: A class for the document margins that PDF pages use
 
-This skill covers 4 types with 45 public members. `references/api.md` holds the full list of members
+This skill covers 4 types with 47 public members. `references/api.md` holds the full list of members
 together with their shipped summaries. Never guess a member name that is missing from that list.
 
 For a letterhead or a cover, set `PdfDocumentOptions.FirstPageTopMargin` to a top margin, in points, that applies to the
@@ -2341,7 +2344,7 @@ install one of them, for example `Winnovative.Pdf.Next.Windows`, `Winnovative.Pd
 - **`PdfGradientDirection`**: The direction of the color change of a gradient inside a shape
 - **`PdfSizeF`**: A width and a height, as a size in points
 
-This skill covers 43 types with 525 public members. `references/api.md` lists every member together with
+This skill covers 43 types with 527 public members. `references/api.md` lists every member together with
 its shipped summary. If a member name is not in that list, do not guess it.
 
 To install only the Core PDF API, reference `Winnovative.Pdf.Next.Core.Windows` (x64 and ARM64), `Winnovative.Pdf.Next.Core.Linux` (x64 and
@@ -2410,7 +2413,7 @@ pdfDocument.Margins = new PdfMargins(100, 100, 100, 100);
 pdfDocument.AddPage(PdfPageSize.A4, PdfPageOrientation.Landscape);
 ```
 
-`references/examples.md` has the full code of all 11 samples for this topic.
+`references/examples.md` has the full code of all 12 samples for this topic.
 
 Help page of the topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/create-pdf-documents.htm
 
@@ -2462,7 +2465,7 @@ PdfTextElement highlighted = new PdfTextElement(text, bodyFont)
 pdfDocument.AddText(highlighted);
 ```
 
-The 10 samples that belong to this topic are given in full in `references/examples.md`.
+The 11 samples that belong to this topic are given in full in `references/examples.md`.
 
 Help page of the topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/create-pdf-documents-with-text.htm
 
@@ -2597,7 +2600,7 @@ foreach (HtmlElementInfo elementInfo in htmlRenderInfo.HtmlElementsInfo.Elements
 }
 ```
 
-The 5 samples that belong to this topic are given in full in `references/examples.md`.
+The 6 samples that belong to this topic are given in full in `references/examples.md`.
 
 Help page of the topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/create-pdf-documents-with-html-content.htm
 
@@ -2751,8 +2754,9 @@ such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnova
 ## Types in this skill
 
 - **`PdfEditor`**: Edits PDF documents that already exist. It adds HTML content, text, images and shapes, form fields and annotations, fills the form fields already present...
+- **`PdfPageBox`**: The boxes of a PDF page, each one describing an area of it
 
-This skill covers 1 type with 67 public members. `references/api.md` holds the full list of members
+This skill covers 2 types with 79 public members. `references/api.md` holds the full list of members
 together with their shipped summaries. Never guess a member name that is missing from that list.
 
 Other skills describe further work done with `PdfEditor`. Signing a document that exists, adding signature
@@ -2858,7 +2862,7 @@ foreach (HtmlElementInfo elementInfo in htmlRenderInfo.HtmlElementsInfo.Elements
 }
 ```
 
-The 3 samples for this topic are complete in `references/examples.md`.
+The 4 samples for this topic are complete in `references/examples.md`.
 
 Topic page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/add-html-to-existing-pdf.htm
 
@@ -2978,6 +2982,34 @@ pdfEditor.RemovePages("2,4-5");
 The 5 samples for this topic are complete in `references/examples.md`.
 
 Topic page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/add-insert-move-rotate-and-remove-pdf-pages.htm
+
+## Page boxes of an existing PDF
+
+A box of a page is set, or removed, with `PdfEditor.SetPageBox`. The box is named by a `PdfPageBox` value, which is `MediaBox`, `CropBox`, `BleedBox`, `TrimBox` or `ArtBox`. Give the rectangle as a `PdfRectangleF` in points. It is measured from the top left corner of the media box, with the page not yet rotated, exactly as `GetPdfPageInfo` reports the boxes. Passing null takes the box away. Page content stays as it is. The media box and the crop box of a page have to be set ahead of any content that the editor adds to that page.
+
+### Set or Remove a Box
+
+```csharp
+using PdfEditor pdfEditor = new PdfEditor(inputPdfBytes, null);
+
+PdfRectangleF mediaBox = pdfEditor.GetPdfPageInfo(1).MediaBox;
+
+// The rectangle is measured from the top left corner of the media box
+pdfEditor.SetPageBox(1, PdfPageBox.CropBox, new PdfRectangleF(0, 0, mediaBox.Width, mediaBox.Height / 2));
+
+byte[] outPdfBytes = pdfEditor.Save();
+```
+
+### Set or Remove a Box
+
+```csharp
+// The page is displayed again with its whole media box
+pdfEditor.SetPageBox(1, PdfPageBox.CropBox, null);
+```
+
+The 3 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/set-page-boxes-of-existing-pdf.htm
 
 ## Rules for all the samples in this skill
 
@@ -3101,7 +3133,7 @@ The types live in the `Winnovative.Pdf.Next` namespace. Add a single NuGet packa
 - **`PdfMerge`**: Builds a single PDF document out of images, blank pages and PDF documents or chosen pages from them. Kept are the form fields, bookmarks, annotations, internal ...
 - **`PdfMergeInfo`**: The PdfMerge class exposes an object of this type. It reports details, for example how many pages were produced in total and how many pages came from each...
 
-This skill covers 2 types with 39 public members. `references/api.md` lists all of them together with
+This skill covers 2 types with 41 public members. `references/api.md` lists all of them together with
 their shipped summaries. If a member name is missing from that file, it must not be guessed.
 
 | What to do | Member to use |
@@ -3169,9 +3201,13 @@ footer.HorizontalAlign = PdfTemplateHorizontalAlign.Center;
 footer.VerticalAlign = PdfTemplateVerticalAlign.Bottom;
 ```
 
-The 4 samples for this topic are given in full in `references/examples.md`.
+The 5 samples for this topic are given in full in `references/examples.md`.
 
 Read the whole topic at https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/merge-pdf-documents.htm
+
+## Document properties and attached files of the sources
+
+Set `PdfMerge.KeepFirstDocumentProperties` when the result of the merge should carry the document properties, the viewer preferences and the open action of the first source; any document property assigned on the `PdfMerge` object wins over the one of that first source. Set `PdfMerge.KeepSourceAttachments`, false by default, when the files attached to the sources must be preserved. They are placed ahead of the files added through `AddFileAttachment`.
 
 ## Rules common to all samples in this skill
 
@@ -3197,7 +3233,7 @@ The namespace is `Winnovative.Pdf.Next`. Reference a single NuGet package, built
 
 - **`PdfSplit`**: Builds new PDF documents out of pages taken from a PDF document: pages in a range, pages that page ranges select, or the document divided into parts of a given size
 
-In total: 1 type with 14 public members. `references/api.md` lists all members with their shipped
+In total: 1 type with 15 public members. `references/api.md` lists all members with their shipped
 summaries; never invent a member name absent from that file.
 
 ## Which method to call
@@ -3244,7 +3280,7 @@ List<byte[]> parts = pdfSplit.SplitByPageCount(2);
 List<byte[]> chapters = pdfSplit.SplitByPageRanges(new[] { "1-2", "3-5", "6-" });
 ```
 
-The 3 complete samples of this topic: `references/examples.md`.
+The 4 complete samples of this topic: `references/examples.md`.
 
 Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/split-pdf-documents.htm
 
@@ -3254,6 +3290,72 @@ Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-ne
   instance again throws.
 - Set the static field `Licensing.LicenseKey` once in each process, ahead of all conversions.
 - All conversion methods come with an asynchronous form named with the `Async` suffix, which accepts a `CancellationToken`.
+
+## Code you can run
+
+The above samples in compilable form: https://github.com/winnovative/winnovative-next-samples/tree/main/docs-samples
+
+
+
+# Winnovative PDF Next: how to reduce the size of a PDF
+
+With the `PdfOptimizer` class an existing PDF document becomes smaller and its pages look as before. The optimizer writes the document compactly, keeps a single copy of data that occurs several times, for instance fonts and images repeated by a merge, and compresses whatever was stored uncompressed. No image is resampled and no content is taken out. Pass the document from memory or from a file and, if it is protected, pass its password too.
+
+The namespace is `Winnovative.Pdf.Next`. Reference a single NuGet package, built for your target platform:
+`Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnovative.Pdf.Next.MacOS`, for instance.
+
+## Types in this skill
+
+- **`PdfOptimizer`**: Shrinks an existing PDF document while its pages keep their look: compact writing, a single copy of repeated data and compression of data that had none
+- **`PdfOptimizationResult`**: The outcome of one optimization: the sizes before and after and what was done
+
+In total: 2 types, 14 public members. `references/api.md` lists every member next to its shipped
+summary. Never guess a member name that the file does not contain.
+
+## What you can set and what you get back
+
+| Property | Effect | Default value |
+|---|---|---|
+| `CompressObjects` | The objects go into compressed groups. This form belongs to PDF 1.5 and every current viewer reads it; an older document is saved as PDF 1.5 | true |
+| `CompressStreams` | Data that the document holds uncompressed gets compressed | true |
+| `MergeDuplicates` | Data that occurs several times is stored a single time | true |
+| `RemovePrivateData` | Page thumbnails and the private data left by the authoring applications are dropped | false |
+
+Call `Optimize` to receive the smaller document as a `byte[]`, or `OptimizeToFile` to have it written to a file.
+The source is a byte array or a file path, and the final parameter is the password of a protected document, or null.
+Once the call returns, read `Result`: a `PdfOptimizationResult` whose members are `OriginalSize`, `OptimizedSize`,
+`DuplicatesMerged`, `StreamsCompressed` and `EncryptionRemoved`. `Result` is null until the first optimization and
+after a failed one.
+
+- Merged documents and documents saved without compression shrink the most.
+- When no reduction is possible the source comes back unchanged and `OptimizedSize` is the same as `OriginalSize`.
+- A document with a password is opened with it, and the document you get back has no protection.
+- Signed documents are rejected: a rewrite would make their signatures invalid.
+- For PDF/A out of an existing document, the class is `PdfStandardConverter` (`winnovative-pdf-next-pdf-to-pdfa`).
+
+## Reducing the size of a PDF file
+
+### Optimize the Document
+
+```csharp
+PdfOptimizer pdfOptimizer = new PdfOptimizer();
+
+// Also remove the page thumbnails and the private data of the applications that made the document
+pdfOptimizer.RemovePrivateData = true;
+
+byte[] optimizedPdf = pdfOptimizer.Optimize(inputPdfBytes, null);
+
+PdfOptimizationResult result = pdfOptimizer.Result;
+Console.WriteLine("{0} bytes reduced to {1} bytes", result.OriginalSize, result.OptimizedSize);
+```
+
+The 2 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/reduce-pdf-file-size.htm
+
+## Rules valid for all the samples in this skill
+
+- Set the static field `Licensing.LicenseKey` once in each process, ahead of all conversions.
 
 ## Code you can run
 
@@ -3277,8 +3379,9 @@ such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnova
 - **`PdfLinkPageLocation`**: Sets the position and the zoom of the target page for the moment a PdfLinkAnnotation made with ToPageLocation is followed. Pick a static factory...
 - **`PdfTextAnnotation`**: An annotation in the style of a sticky note. It appears as an icon that can be clicked, on a given page of the PDF. A click on the icon opens a popup with the note t...
 - **`PdfTextAnnotationIcon`**: The icon that a sticky-note text annotation shows on the surface of the page
+- **`PdfAnnotationInfo`**: An annotation found in an existing PDF document, given by GetAnnotations of the editor; its properties are changed with UpdateAnnotation and it is deleted with RemoveAnnotation
 
-In total: 7 types, 48 public members. `references/api.md` lists every member next to its shipped
+In total: 8 types, 59 public members. `references/api.md` lists every member next to its shipped
 summary. Never guess a member name that the file does not contain.
 
 ## Link annotations in PDF documents you create
@@ -3368,6 +3471,52 @@ pdfEditor.AddTextAnnotation(ann);
 
 Topic page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/add-text-annotations-to-existing-pdf.htm
 
+## Annotations that an existing PDF already has
+
+Call `PdfEditor.GetAnnotations` to receive, as `PdfAnnotationInfo` objects, the annotations that a page held at the moment the document was opened. Notes, links, text marks and drawings are in the list; form fields are not, and neither is anything the same editor added. An annotation is changed by assigning `Contents`, `Author`, `Subject`, `Color` or `Hidden` and then calling `UpdateAnnotation`. `RemoveAnnotation` deletes it, with its pop-up window and its replies. If the type of the annotation does not allow a change, an exception is thrown. Signed documents accept no change.
+
+### Read the Annotations of a Page
+
+```csharp
+using PdfEditor pdfEditor = new PdfEditor(inputPdfBytes, null);
+
+for (int pageNumber = 1; pageNumber <= pdfEditor.PageCount; pageNumber++)
+{
+    foreach (PdfAnnotationInfo annotation in pdfEditor.GetAnnotations(pageNumber))
+        Console.WriteLine("Page {0}: {1} by {2}: {3}", pageNumber, annotation.Type, annotation.Author, annotation.Contents);
+}
+```
+
+### Change an Annotation
+
+```csharp
+foreach (PdfAnnotationInfo annotation in pdfEditor.GetAnnotations(1))
+{
+    if (annotation.Type == "Highlight")
+    {
+        annotation.Author = "Reviewer";
+        annotation.Color = PdfColor.Yellow;
+        pdfEditor.UpdateAnnotation(annotation);
+    }
+}
+```
+
+### Remove an Annotation
+
+```csharp
+foreach (PdfAnnotationInfo annotation in pdfEditor.GetAnnotations(1))
+{
+    if (annotation.Type == "Text" && annotation.Author == "Draft Reviewer")
+        pdfEditor.RemoveAnnotation(annotation);
+}
+
+byte[] outPdfBytes = pdfEditor.Save();
+```
+
+The 4 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/read-update-and-remove-annotations-in-pdf.htm
+
 ## Rules for all the samples of this skill
 
 - A converter instance serves one conversion only. Make a new converter each time, because the
@@ -3393,8 +3542,9 @@ Namespace: `Winnovative.Pdf.Next`. One NuGet package, chosen by target platform,
 - **`PdfFileAttachmentAnnotation`**: A file attachment that a specific page of the PDF shows as an icon the reader can click. A click on that icon opens the attached file or extracts it. The f...
 - **`PdfAttachmentIcon`**: The icon that a PDF page displays for an attachment annotation
 - **`PdfAttachmentRelationship`**: How an attached file relates to the PDF document hosting it, as the PDF/A-3 and PDF/A-4 specifications define it
+- **`PdfEmbeddedFile`**: A file attached to an existing PDF document, given by GetEmbeddedFiles of the editor; its content is readable as long as the editor is open
 
-There are 4 types with 35 public members. The shipped summaries and the complete list of members are in `references/api.md`. If a member name is not in that file, do not guess it.
+There are 5 types with 43 public members. The shipped summaries and the complete list of members are in `references/api.md`. If a member name is not in that file, do not guess it.
 
 ## Attachments Added to a Generated PDF
 
@@ -3487,6 +3637,39 @@ All 4 samples of the topic are in `references/examples.md`, complete.
 
 Whole topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/create-pdf-documents-with-file-attachments.htm
 
+## Files that an existing PDF already carries
+
+`PdfEditor.GetEmbeddedFiles` gives the files that were attached to the document when it was opened. Files of the Attachments panel and files shown as icons on pages are both included. Each one is a `PdfEmbeddedFile` with the `FileName`, `Description`, `MimeType`, `Relationship`, `InAttachmentsPanel` and `PageNumber` properties. Read its content with `GetData` or store it on disk with `SaveToFile`, and delete it from the document with `PdfEditor.RemoveEmbeddedFile`. When the files are stored in a folder, form the path out of the bare file name, `Path.GetFileName` being one way. `PdfMerge.KeepSourceAttachments` is the switch that preserves the attached files of documents joined by `PdfMerge`.
+
+### Extract the Content of a File
+
+```csharp
+using PdfEditor pdfEditor = new PdfEditor(inputPdfBytes, null);
+
+foreach (PdfEmbeddedFile embeddedFile in pdfEditor.GetEmbeddedFiles())
+{
+    // Keep only the name part of the file name written in the document
+    string safeName = Path.GetFileName(embeddedFile.FileName);
+    embeddedFile.SaveToFile(Path.Combine(outputFolder, safeName));
+}
+```
+
+### Remove an Attached File
+
+```csharp
+foreach (PdfEmbeddedFile embeddedFile in pdfEditor.GetEmbeddedFiles())
+{
+    if (embeddedFile.Relationship != PdfAttachmentRelationship.Source)
+        pdfEditor.RemoveEmbeddedFile(embeddedFile);
+}
+
+byte[] outPdfBytes = pdfEditor.Save();
+```
+
+The 3 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/list-extract-and-remove-embedded-files.htm
+
 ## Rules the samples all follow
 
 - A converter instance can be used a single time. Calling it again throws, so every conversion starts with a new converter.
@@ -3544,7 +3727,7 @@ such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnova
 - **`PdfGoToPageAction`**: An action for displaying a document page
 - **`PdfGoToNamedDestinationAction`**: An action for displaying a named destination in the document
 
-This skill covers 35 types with 228 public members. `references/api.md` holds the full list of members
+This skill covers 35 types with 229 public members. `references/api.md` holds the full list of members
 together with their shipped summaries. Never guess a member name that is missing from that list.
 
 PDF forms can be handled in three ways:
@@ -3697,8 +3880,10 @@ target, such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or 
 - **`PdfRedactionResult`**: Reports the things the redaction took out of the document. Read it from Result once the document has been saved
 - **`PdfPersonalDataTypes`**: The categories of personal data that FindPersonalData can look for. Several values can be combined
 - **`PdfTextMatch`**: One text that FindText or FindPersonalData located in a page. It carries the covered areas, an area per line, in points starting at the top left corner of th...
+- **`PdfTextLine`**: A text line of a page from GetTextLines, holding its words and its place on the page in points from the top left corner
+- **`PdfTextWord`**: A word of a text line, holding its place on the page in points from the top left corner
 
-This skill covers 5 types with 70 public members. `references/api.md` lists every member together with
+This skill covers 7 types with 82 public members. `references/api.md` lists every member together with
 its shipped summary. A member name that is missing from that file must not be guessed.
 
 ## Steps of a redaction
@@ -3762,7 +3947,7 @@ pdfRedactor.RedactPersonalData(PdfPersonalDataTypes.All);
 byte[] markedPdf = pdfRedactor.SaveRedactionMarks();
 ```
 
-`references/examples.md` has the full code of the 4 samples that belong to this topic.
+`references/examples.md` has the full code of the 5 samples that belong to this topic.
 
 Help page of the topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/redact-text-and-personal-data-in-pdf.htm
 
@@ -3839,6 +4024,50 @@ using (PdfRedactor pdfRedactor = new PdfRedactor("Document_with_Redaction_Marks.
 
 Help page of the topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/apply-redaction-annotations-in-pdf.htm
 
+## Text lines and words of a page
+
+`PdfRedactor.GetTextLines` takes a 1-based page number and gives the text of that page as `PdfTextLine` objects, in reading order. Each line offers `Text`, `Bounds`, a `Quad` whose four corners follow the direction of the text, and `Words`. A word is a `PdfTextWord` and has the same three properties. All positions are expressed in points and start at the top left corner of the page as displayed. They can therefore be passed on to the redaction of areas, or tell you where a form or an invoice prints a value.
+
+### Get the Lines of a Page
+
+```csharp
+using PdfRedactor pdfRedactor = new PdfRedactor(inputPdfBytes, null);
+
+foreach (PdfTextLine line in pdfRedactor.GetTextLines(1))
+{
+    Console.WriteLine("{0} at ({1}, {2})", line.Text, line.Bounds.X, line.Bounds.Y);
+
+    foreach (PdfTextWord word in line.Words)
+        Console.WriteLine("    {0}: {1} x {2} points", word.Text, word.Bounds.Width, word.Bounds.Height);
+}
+```
+
+### Read the Value Next to a Label
+
+```csharp
+string invoiceNumber = null;
+
+foreach (PdfTextLine line in pdfRedactor.GetTextLines(1))
+{
+    for (int i = 0; i < line.Words.Count - 1; i++)
+    {
+        if (line.Words[i].Text == "Invoice:")
+        {
+            // The word that follows the label in reading order
+            invoiceNumber = line.Words[i + 1].Text;
+            break;
+        }
+    }
+
+    if (invoiceNumber != null)
+        break;
+}
+```
+
+The 3 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/get-text-lines-and-words-from-pdf.htm
+
 ## Rules valid for all the samples of this skill
 
 - A converter instance serves one conversion only. Each conversion needs a new converter, because the
@@ -3866,7 +4095,7 @@ such as `Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnova
 - **`PdfFontStyle`**: Flags for the font style applied when text is rendered
 - **`PdfUnicodeRanges`**: Predefined ranges of Unicode characters to pass to CreateBaseFont. A range is an array of two integers that give the inclusive start and ...
 
-Covered here: 6 types with 76 public members. `references/api.md` lists every member
+Covered here: 6 types with 77 public members. `references/api.md` lists every member
 with its shipped summary. Never guess a member name that is missing from that list.
 
 ## Fonts come in three kinds
@@ -3937,6 +4166,10 @@ Call `PdfFont.GetTextWidth(text)` to get the width, in points, that a text has w
 single line. `Ascent` and `Descent` give how far the top and the bottom of the line box are from the baseline. With these
 values you can fit or align text before adding it. For Word documents the fonts are selected on the converter through
 `UseEmbeddedFonts`, `FontFiles` and `FallbackFontFiles` (`winnovative-pdf-next-document-converters`).
+
+## Characters that a font cannot show
+
+Pass a text to `PdfFont.GetMissingCharacters` and you receive those of its characters that the font has no shape for. Text written in a font that lacks its characters does not show in the document. Test the text ahead of writing it, and switch to a different font if the returned value is not empty.
 
 ## Rules for all the samples in this skill
 
@@ -4019,6 +4252,86 @@ Read the topic: https://www.winnovative-software.com/help/winnovative-pdf-next-d
 ## Code ready to compile
 
 The samples above, in versions that compile: https://github.com/winnovative/winnovative-next-samples/tree/main/docs-samples
+
+
+
+# Winnovative PDF Next: how to convert a PDF to PDF/A
+
+Use the `PdfStandardConverter` class when an existing PDF document must become a PDF/A document, fit for long term archiving. After the conversion the document declares its standard, carries its fonts and an output color profile, and no longer holds what the standard forbids: scripts, a password or hidden annotations, for instance. The converter then tells you what it changed and what it could not bring to the standard. You receive the document in either case, with or without open issues.
+
+The namespace is `Winnovative.Pdf.Next`. Reference a single NuGet package, built for your target platform:
+`Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnovative.Pdf.Next.MacOS`, for instance.
+
+## Types in this skill
+
+- **`PdfStandardConverter`**: Brings an existing PDF document to a PDF/A standard for long term archiving and reports what was changed and what remains
+- **`PdfStandardConversionResult`**: The outcome of one conversion to a PDF standard: the embedded fonts, what was removed and the issues still open
+
+In total: 2 types, 17 public members. `references/api.md` lists every member next to its shipped
+summary. Never guess a member name that the file does not contain.
+
+## The standard, the methods and the result
+
+| What you need | Member to use |
+|---|---|
+| Pick the standard | `PdfStandard`, set to `PdfStandard.PdfA2b` (the default), to `PdfStandard.PdfA3b`, which preserves attached files, or to `PdfStandard.PdfA3u` |
+| A converted document in memory | `Convert(pdfBytes, password)` or `Convert(pdfFile, password)`, both returning `byte[]` |
+| A converted document in a file | `ConvertToFile(pdfBytes, outputFile, password)` or `ConvertToFile(pdfFile, outputFile, password)` |
+| The report of the conversion | `Result`, of type `PdfStandardConversionResult`. It is null until the first conversion and after a failed one |
+
+- The fonts that the converter embedded are in `FontsEmbedded`, and those it could not embed are in
+  `FontsNotEmbedded`. A font absent from the source is looked up among the fonts installed on the machine, which is
+  why the machines that convert should have the fonts of your documents installed.
+- The numbers of removed items are in `ActionsRemoved`, `AnnotationsRemoved` and `SignaturesRemoved`, and
+  `AnnotationsWithoutAppearance` counts the annotations that were given an appearance. The names of removed attached
+  files are in `AttachmentsRemoved`. `EncryptionRemoved` is true for a source that had a password.
+- Every entry of `RemainingIssues` names one thing that stops the document from conforming. Test
+  `HasRemainingIssues` before you archive the document.
+- PDF/A-2b drops the attached files. Pick PDF/A-3b when they must stay, as for an electronic invoice.
+- Signature values do not survive the conversion, since its output is a new document.
+- When the PDF/A document is made from HTML or from code, the standard is set on the converter or on the document:
+  the `winnovative-pdf-next-pdf-standards` skill shows how.
+
+## Converting a PDF to PDF/A
+
+### Convert the Document
+
+```csharp
+PdfStandardConverter standardConverter = new PdfStandardConverter();
+
+// PDF/A-3b keeps the files attached to the document
+standardConverter.PdfStandard = PdfStandard.PdfA3b;
+
+byte[] pdfaBytes = standardConverter.Convert(inputPdfBytes, null);
+```
+
+### Read the Result of the Conversion
+
+```csharp
+PdfStandardConversionResult result = standardConverter.Result;
+
+if (result.HasRemainingIssues)
+{
+    // The document was converted, but it does not fully conform to the standard
+    foreach (string issue in result.RemainingIssues)
+        Console.WriteLine("Remaining issue: " + issue);
+}
+
+Console.WriteLine("Fonts embedded: " + string.Join(", ", result.FontsEmbedded));
+Console.WriteLine("Signatures removed: " + result.SignaturesRemoved);
+```
+
+The 3 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/convert-pdf-to-pdfa.htm
+
+## Rules valid for all the samples in this skill
+
+- Set the static field `Licensing.LicenseKey` once in each process, ahead of all conversions.
+
+## Code you can run
+
+The above samples in compilable form: https://github.com/winnovative/winnovative-next-samples/tree/main/docs-samples
 
 
 
@@ -4219,8 +4532,9 @@ The types live in the `Winnovative.Pdf.Next` namespace. Add a single NuGet packa
 - **`IExternalDigitalSignature`**: Interface to implement when the private key must stay outside the application process and the signature value is computed elsewhere, as with a hardware security module...
 - **`PdfLongTermValidationOptions`**: Settings that AddLongTermValidation reads when it puts long-term validation data into the signatures of a PDF document. If TimestampServerUrl has a value, a document...
 - **`PdfSignatureField`**: A signature field added empty to a document page. A digital signature that carries the same field name signs it later. A form that has a field for...
+- **`PdfSignatureDetails`**: A digital signature or a document time stamp found in an existing PDF document, given by GetSignatures of the editor
 
-This skill covers 10 types with 66 public members. `references/api.md` lists all of them together with
+This skill covers 11 types with 78 public members. `references/api.md` lists all of them together with
 their shipped summaries. If a member name is missing from that file, it must not be guessed.
 
 If neither `EncryptionAlgorithm` nor `KeySize` is assigned, the defaults depend on the PDF version. A PDF 1.x document gets RC4
@@ -4335,6 +4649,34 @@ Read the whole topic at https://www.winnovative-software.com/help/winnovative-pd
 - Digitally Signing a PDF Generated from HTML: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/digitally-sign-the-generated-pdf.htm
 - Signing an Existing PDF Document: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/digitally-sign-existing-pdf.htm
 - Signature Fields Created from HTML Elements: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/add-signature-fields-from-html-elements.htm
+
+## Signatures that an existing PDF already has
+
+The digital signatures and the document time stamps of an existing PDF document are listed by `PdfEditor.GetSignatures`, oldest first, each as a `PdfSignatureDetails` object. When `IsIntact` is true, nothing in the content covered by the signature changed after it was signed. When `CoversWholeDocument` is true, the signature covers the entire file. No check is made on the signing certificate. Your application decides if it is trusted, if it was valid when the document was signed and if it was revoked; `GetCertificate` hands it over in DER format for that purpose. The rest of the description is in `SignerName`, `SigningTime`, `TimestampTime`, `Reason`, `Location` and `FieldName`.
+
+### What Is Verified and What Is Not
+
+```csharp
+using PdfEditor pdfEditor = new PdfEditor(inputPdfBytes, null);
+
+foreach (PdfSignatureDetails signature in pdfEditor.GetSignatures())
+{
+    string kind = signature.IsDocumentTimestamp ? "Time stamp" : "Signature of " + signature.SignerName;
+    Console.WriteLine("{0}: intact {1}, covers the whole document {2}", kind, signature.IsIntact, signature.CoversWholeDocument);
+
+    // The certificate is not verified by the library: check its chain and its revocation in your application
+    byte[] certificateBytes = signature.GetCertificate();
+    if (certificateBytes != null)
+    {
+        X509Certificate2 certificate = new X509Certificate2(certificateBytes);
+        Console.WriteLine("Certificate valid until {0}", certificate.NotAfter);
+    }
+}
+```
+
+The 2 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/read-digital-signatures-of-pdf.htm
 
 ## Rules common to all samples in this skill
 
@@ -4568,6 +4910,121 @@ Topic page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotne
 ## Code you can run
 
 The samples shown above, in a form that compiles: https://github.com/winnovative/winnovative-next-samples/tree/main/docs-samples
+
+
+
+# Winnovative PDF Next: how to print PDF documents
+
+The `PdfPrinter` class sends a PDF document to a printer of the system, and no dialog is shown, on Windows, Linux and macOS. Through its properties your application selects the printer, the paper, the pages, the number of copies, two-sided printing and the way the pages sit on the sheets. The output can go to a file as well, in place of the printer.
+
+The namespace is `Winnovative.Pdf.Next`. Reference a single NuGet package, built for your target platform:
+`Winnovative.Pdf.Next.Windows`, `Winnovative.Pdf.Next.Linux` or `Winnovative.Pdf.Next.MacOS`, for instance.
+
+The PDF printer belongs to the PDF Processor component, which also holds the PDF to Markdown Converter, and ships in
+the `Winnovative.Pdf.Next.PdfProcessor` packages that the metapackages above reference. A Toolkit license key is
+needed; as long as none is set, the printed pages show an evaluation notice. Documents go to the printers set up on
+the machine, and a Linux or macOS machine needs the CUPS printing system for that.
+
+## Types in this skill
+
+- **`PdfPrinter`**: Sends PDF documents to a printer of the system with no dialog, on Windows, Linux and macOS; its properties choose the printer, the paper, the pages and the layout on the sheets
+- **`PdfPrinterResult`**: What a print call returns: the printer, the printed pages and sheet sides, the job number and the output file
+- **`PdfPrinterInfo`**: One printer of the system, an item of the list given by GetPrinters
+- **`PdfPrinterCapabilities`**: The abilities of a printer, given by GetPrinterCapabilities
+- **`PdfPrinterPaperSize`**: A paper size: one that the printer lists, one named by you or a custom one in points
+- **`PdfPrinterPaperSource`**: A paper source of a printer, a tray for instance
+- **`PdfPrinterResolution`**: A printer resolution in dots per inch
+- **`PdfPrinterMargins`**: The margins around the printed pages, in points
+- **`PdfPrinterOrientation`**: How the printed sheets are oriented
+- **`PdfPrinterColorMode`**: Whether the pages are printed in color
+- **`PdfPrinterDuplex`**: Printing on one side or on the two sides of the paper
+- **`PdfPrinterScaling`**: How large the pages are on the printed sheets
+- **`PdfPrinterPageSubset`**: Which of the selected pages are printed: all, odd or even
+- **`PdfPrinterPageEventArgs`**: The data given to a PrintPage handler ahead of every printed sheet side
+
+In total: 14 types, 92 public members. `references/api.md` lists every member next to its shipped
+summary. Never guess a member name that the file does not contain.
+
+## The settings of a print job
+
+| What you need | Members to use |
+|---|---|
+| The printers and the default printer | `PdfPrinter.GetPrinters()` and `PdfPrinter.GetDefaultPrinterName()` |
+| The abilities of a printer | `PdfPrinter.GetPrinterCapabilities(printerName)`, with `PaperSizes`, `PaperSources`, `Resolutions`, `DuplexSupported`, `ColorSupported` and `MaxCopies` |
+| The printer to use | `PrinterName`. Left null, its default, the job goes to the default printer of the account that runs the application |
+| Paper and colors | `PaperSize`, `PaperSource`, `Orientation`, `ColorMode` and `Resolution` |
+| Pages and copies | `PageRanges`, for instance `"1-3,7,10-"`, then `PageSubset`, `ReverseOrder`, `Copies`, `Collate` and `Duplex` |
+| Size and position of the pages on a sheet | `Scaling`, `ScalePercent`, `CenterOnPaper`, `Margins` and `UseHardMargins` |
+| Output to a file | `OutputFileName`: a full path whose folder exists |
+| Documents with a password | `UserPassword` and `OwnerPassword` |
+| Printing | `Print(file)`, `Print(stream)`, `Print(bytes)` or a `PrintAsync` form. Each returns a `PdfPrinterResult` |
+
+- One printer object serves one print job. Make a new object for the next document.
+- Which printers are listed depends on the account that runs the application. Printers added by a signed in user
+  are not visible to a service or to a web application.
+- Printing shows no dialog, and each sheet side carries one page.
+- A print method returns once the printing system has the job. Read `PrinterName`, `PageCount`, `SheetCount`,
+  `JobId` and `OutputFileName` from the `PdfPrinterResult`.
+- `PrintPage` fires ahead of every printed sheet side. A handler that sets `Cancel` to true stops the job, and the
+  print method then throws `OperationCanceledException`. An asynchronous print is stopped through its
+  `CancellationToken`.
+- Printing does not look at the permissions of the document. If documents that forbid printing must be honored,
+  the application has to test that on its own.
+
+## Printing PDF documents
+
+### Choose the Printer
+
+```csharp
+foreach (PdfPrinterInfo printerInfo in PdfPrinter.GetPrinters())
+    Console.WriteLine("{0}{1} - {2}", printerInfo.Name, printerInfo.IsDefault ? " (default)" : "", printerInfo.Status);
+
+PdfPrinter pdfPrinter = new PdfPrinter();
+pdfPrinter.PrinterName = "Office Printer";
+```
+
+### Orientation, Scaling and Margins
+
+```csharp
+PdfPrinter pdfPrinter = new PdfPrinter
+{
+    PrinterName = "Office Printer",
+    PaperSize = new PdfPrinterPaperSize("A4"),
+    PageRanges = "1-4,9",
+    Copies = 2,
+    Duplex = PdfPrinterDuplex.LongEdge,
+    ColorMode = PdfPrinterColorMode.Grayscale,
+    Scaling = PdfPrinterScaling.FitToPaper,
+    Margins = new PdfPrinterMargins(18)
+};
+
+PdfPrinterResult result = pdfPrinter.Print("Report.pdf");
+Console.WriteLine("{0} pages printed on {1} sheet sides", result.PageCount, result.SheetCount);
+```
+
+### Print to a File
+
+```csharp
+PdfPrinter pdfPrinter = new PdfPrinter
+{
+    PrinterName = "Microsoft Print to PDF",
+    OutputFileName = @"C:\Output\Printed_Report.pdf"
+};
+
+pdfPrinter.Print(File.ReadAllBytes("Report.pdf"));
+```
+
+The 6 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/print-pdf-documents.htm
+
+## Rules valid for all the samples in this skill
+
+- Set the static field `Licensing.LicenseKey` once in each process, ahead of all conversions.
+
+## Code you can run
+
+The above samples in compilable form: https://github.com/winnovative/winnovative-next-samples/tree/main/docs-samples
 
 
 
@@ -5277,20 +5734,20 @@ A single tag of the `winnovative/winnovative-next-service` image serves both Lin
 docker run -d --name winnovative \
     -p 127.0.0.1:8460:8460 \
     -e WINNOVATIVE_LICENSE_KEY=your-license-key \
-    winnovative/winnovative-next-service:21.1.0
+    winnovative/winnovative-next-service:21.4.1
 
 curl http://127.0.0.1:8460/version
 ```
 For an evaluation of the product, omit the license key. Applications running on the same machine find the service at `http://127.0.0.1:8460`, which is also the default address in the libraries.
 
-If other machines must call the service, publish the port on every network interface (`-p 8460:8460`) and give the service API keys at startup (`-e WINNOVATIVE_API_KEYS=your-api-key`). From then on a request is accepted only when it carries one of those keys. A key can be generated by the service itself through the `genkey` command: `docker run --rm winnovative/winnovative-next-service:21.1.0 genkey`.
+If other machines must call the service, publish the port on every network interface (`-p 8460:8460`) and give the service API keys at startup (`-e WINNOVATIVE_API_KEYS=your-api-key`). From then on a request is accepted only when it carries one of those keys. A key can be generated by the service itself through the `genkey` command: `docker run --rm winnovative/winnovative-next-service:21.4.1 genkey`.
 
 Inside a Compose file, the service is simply another container beside the application. No port has to be published: the application calls the service by its service name on the project network, which is `http://winnovative:8460` in the documentation sample:
 
 ```yaml
 services:
   winnovative:
-    image: winnovative/winnovative-next-service:21.1.0
+    image: winnovative/winnovative-next-service:21.4.1
     environment:
       WINNOVATIVE_LICENSE_KEY: your-license-key
 
@@ -5579,14 +6036,14 @@ Maven Central hosts the library as one jar that has no dependencies. Java 8 is t
 <dependency>
     <groupId>com.winnovative-software</groupId>
     <artifactId>winnovative-next-client</artifactId>
-    <version>21.1.0</version>
+    <version>21.4.1</version>
 </dependency>
 ```
 
 For a Gradle project, the dependencies get this line:
 
 ```groovy
-implementation 'com.winnovative-software:winnovative-next-client:21.1.0'
+implementation 'com.winnovative-software:winnovative-next-client:21.4.1'
 ```
 
 You find the classes in the `com.winnovative.next.client` package.
@@ -5750,6 +6207,22 @@ try (PdfTagger tagger = new PdfTagger("created.pdf")) {
 }
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```java
+PdfOptimizer optimizer = new PdfOptimizer();
+optimizer.optimizeToFile("merged.pdf", "merged-small.pdf");
+long saved = optimizer.getResult().getOriginalSize() - optimizer.getResult().getOptimizedSize();
+```
+
+```java
+PdfStandardConverter archiver = new PdfStandardConverter();
+archiver.setPdfStandard(PdfStandard.PdfA2b);
+archiver.convertToFile("created.pdf", "created-archive.pdf");
+String[] issues = archiver.getResult().getRemainingIssues();
+```
+
 ## Asynchronous methods
 For the methods that convert and the methods that save there is a second form, asynchronous, whose name ends in `Async` and whose return type is `CompletableFuture`. A few methods that put the result in a file exist in the synchronous form only; `convertToPdfFile` of `WordToPdfConverter` is an example.
 
@@ -5784,18 +6257,19 @@ try {
 Do not set the license key, register fonts, or grant the converter access to local files and network hosts in the code. Each of these is configured once on the service, as the `winnovative-pdf-next-self-hosted-service` skill shows. The library offers no call for licensing. Documents are marked with a demo watermark as long as the service lacks a license key.
 
 ## What generated code must follow
-- The dependency is `com.winnovative-software:winnovative-next-client` in version `21.1.0`, and the import is `com.winnovative.next.client.*`.
+- The dependency is `com.winnovative-software:winnovative-next-client` in version `21.4.1`, and the import is `com.winnovative.next.client.*`.
 - Access a property through the getter and the setter that replace it, as in `getPdfDocumentOptions().setPdfPageSize(...)`.
 - No exception is checked. Add a catch for `WinnovativeNextClientException` at the place where the application deals with a conversion that failed.
 - Create the connection at startup and only once. Generated code contains no licensing call and no invented API key. When the service requires a key, get it from the environment.
 - Names of options, what they mean and what their defaults are all come from the .NET library. Use the table above to convert the C# samples found in the other skills.
+- Keep the service at the version of the library. An older service has no knowledge of operations introduced later, for instance the size reduction and the PDF/A conversion that came with 21.4.
 - Never guess what a member is called. If neither these samples nor `references/examples.md` show it, check the [Java library API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-java/index.html) and give the link.
 
 Documentation pages: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-java.htm, https://www.winnovative-software.com/help/winnovative-pdf-next-client-java/index.html
 
 ## Getting Started with Winnovative PDF Next in Java
 
-`references/examples.md` has all 12 samples of the topic in complete form.
+`references/examples.md` has all 14 samples of the topic in complete form.
 
 The topic in full: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-java.htm
 
@@ -5832,9 +6306,10 @@ import os
 from winnovative_next_client import (
     WinnovativeNextClientError, WinnovativeNextSourcePdfError, HtmlToImageConverter,
     HtmlToMarkdownConverter, HtmlToPdfConverter, ImageType, MarkdownToPdfConverter,
-    PdfDocument, PdfEditor, PdfFontManager, PdfMerge, PdfPageOrientation, PdfPageSize,
-    PdfRedactor, PdfSplit, PdfStandardFont, PdfTagger, PdfTextElement, PdfToImageConverter,
-    PdfToMarkdownConverter, PdfToTextConverter, ServiceConnection, WordToPdfConverter)
+    PdfDocument, PdfEditor, PdfFontManager, PdfMerge, PdfOptimizer, PdfPageOrientation,
+    PdfPageSize, PdfRedactor, PdfSplit, PdfStandard, PdfStandardConverter, PdfStandardFont,
+    PdfTagger, PdfTextElement, PdfToImageConverter, PdfToMarkdownConverter, PdfToTextConverter,
+    ServiceConnection, WordToPdfConverter)
 ```
 
 ```python
@@ -5976,6 +6451,22 @@ tagger.auto_tag()
 tagger.save_to_file("created-tagged.pdf")
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```python
+optimizer = PdfOptimizer()
+optimizer.optimize_to_file("merged.pdf", "merged-small.pdf")
+saved = optimizer.result.original_size - optimizer.result.optimized_size
+```
+
+```python
+archiver = PdfStandardConverter()
+archiver.pdf_standard = PdfStandard.PdfA2b
+archiver.convert_to_file("created.pdf", "created-archive.pdf")
+issues = archiver.result.remaining_issues
+```
+
 ## Calls with asyncio
 For asyncio code, each conversion method and each save method comes with a second version whose name has the `_async` suffix. A few methods that write their result to a file exist only in synchronous form; `convert_to_pdf_file` of `WordToPdfConverter` is an example.
 
@@ -6014,13 +6505,14 @@ Some settings are made a single time on the service and never in the code: the l
 - Outside asyncio code, do not call the `_async` methods. All other methods block until the answer of the service arrives.
 - Configure the connection a single time, at startup. Never add a licensing call and never make up an API key. If the service uses a key, take it from the environment.
 - Option names, meanings and default values match the .NET library, so the C# samples in the other skills can be translated using the table above.
+- Keep the service at the version of the library. An older service has no knowledge of operations introduced later, for instance the size reduction and the PDF/A conversion that came with 21.4.
 - Member names are never guessed. If neither the samples here nor `references/examples.md` show a member, find it in the [Python library API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-python/index.html) and link to it.
 
 Documentation: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-python.htm, https://www.winnovative-software.com/help/winnovative-pdf-next-client-python/index.html
 
 ## Winnovative PDF Next in Python: Getting Started
 
-The 11 samples for this topic are given in full in `references/examples.md`.
+The 13 samples for this topic are given in full in `references/examples.md`.
 
 Read the whole topic at https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-python.htm
 
@@ -6054,9 +6546,9 @@ import { mkdir, readFile } from "node:fs/promises";
 import {
     WinnovativeNextClientError, WinnovativeNextSourcePdfError, HtmlToImageConverter,
     HtmlToMarkdownConverter, HtmlToPdfConverter, MarkdownToPdfConverter, PdfDocument,
-    PdfEditor, PdfFontManager, PdfMerge, PdfPageSize, PdfRedactor, PdfSplit, PdfTagger,
-    PdfToImageConverter, PdfToMarkdownConverter, PdfToTextConverter, ServiceConnection,
-    WordToPdfConverter,
+    PdfEditor, PdfFontManager, PdfMerge, PdfOptimizer, PdfPageSize, PdfRedactor, PdfSplit,
+    PdfStandardConverter, PdfTagger, PdfToImageConverter, PdfToMarkdownConverter,
+    PdfToTextConverter, ServiceConnection, WordToPdfConverter,
 } from "@winnovative/next-client";
 ```
 
@@ -6200,6 +6692,21 @@ await tagger.autoTag();
 await tagger.saveToFile("created-tagged.pdf");
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```javascript
+const optimizer = new PdfOptimizer();
+await optimizer.optimizeToFile("merged.pdf", "merged-small.pdf");
+const saved = (optimizer.result?.originalSize ?? 0) - (optimizer.result?.optimizedSize ?? 0);
+```
+
+```javascript
+const archiver = new PdfStandardConverter({ pdfStandard: "PdfA2b" });
+await archiver.convertToFile("created.pdf", "created-archive.pdf");
+const issues = archiver.result?.remainingIssues ?? [];
+```
+
 ## Promises
 A promise is what you get back from any method that makes a call to the service. Await those calls.
 
@@ -6242,13 +6749,14 @@ Code does not set the license key, the font registration, or the access that the
 - An enumeration member is a string spelled as in .NET, for example `"Landscape"`, `"Helvetica"` or `"Png"`.
 - Startup is the one place where the connection is set. Keep licensing calls out of the code and do not make up an API key. If the service uses a key, read it from the environment.
 - Option names, meanings and default values match the .NET library. To translate a C# sample from another skill, apply the table above.
+- Keep the service at the version of the library. An older service has no knowledge of operations introduced later, for instance the size reduction and the PDF/A conversion that came with 21.4.
 - Member names are never guessed. A member that is missing from these samples and from `references/examples.md` must be looked up in the [Node.js library API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-nodejs/index.html) and linked.
 
 See the docs: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-nodejs.htm, https://www.winnovative-software.com/help/winnovative-pdf-next-client-nodejs/index.html
 
 ## Getting Started with Winnovative PDF Next in Node.js
 
-This topic has 11 samples, and `references/examples.md` contains them all in full.
+This topic has 13 samples, and `references/examples.md` contains them all in full.
 
 Complete topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-nodejs.htm
 
@@ -6290,10 +6798,13 @@ use Winnovative\Next\Client\PdfDocument;
 use Winnovative\Next\Client\PdfEditor;
 use Winnovative\Next\Client\PdfFontManager;
 use Winnovative\Next\Client\PdfMerge;
+use Winnovative\Next\Client\PdfOptimizer;
 use Winnovative\Next\Client\PdfPageOrientation;
 use Winnovative\Next\Client\PdfPageSize;
 use Winnovative\Next\Client\PdfRedactor;
 use Winnovative\Next\Client\PdfSplit;
+use Winnovative\Next\Client\PdfStandard;
+use Winnovative\Next\Client\PdfStandardConverter;
 use Winnovative\Next\Client\PdfStandardFont;
 use Winnovative\Next\Client\PdfTagger;
 use Winnovative\Next\Client\PdfTextElement;
@@ -6444,6 +6955,22 @@ $tagger->autoTag();
 $tagger->saveToFile('created-tagged.pdf');
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```php
+$optimizer = new PdfOptimizer();
+$optimizer->optimizeFileToFile('merged.pdf', 'merged-small.pdf');
+$saved = $optimizer->result->originalSize - $optimizer->result->optimizedSize;
+```
+
+```php
+$archiver = new PdfStandardConverter();
+$archiver->pdfStandard = PdfStandard::PdfA2b;
+$archiver->convertFileToFile('created.pdf', 'created-archive.pdf');
+$issues = $archiver->result->remainingIssues;
+```
+
 ## Request timeout and a busy service
 A method does not return until the service has answered. The connection takes a third and a fourth argument: the request timeout in seconds, and whether to send a request again after a busy service refused it. When a converter is created with a connection, it uses that one and not the default connection.
 
@@ -6483,13 +7010,14 @@ Configure the license key, font registration and the converter's access to local
 - Standard page sizes and named colors are static methods, so write `PdfPageSize::a4()` and `PdfColor::red()`.
 - Configure the connection a single time when the application starts. Never add a licensing call and never make up an API key. If the service uses a key, read it from the environment.
 - Option names, meanings and default values match the .NET library. Use the table above to translate the C# samples found in the other skills.
+- Keep the service at the version of the library. An older service has no knowledge of operations introduced later, for instance the size reduction and the PDF/A conversion that came with 21.4.
 - Never guess the name of a member. If the samples here and `references/examples.md` do not show a member, find it in the [PHP library API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-php/index.html) and link to it.
 
 Documentation: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-php.htm, https://www.winnovative-software.com/help/winnovative-pdf-next-client-php/index.html
 
 ## First Steps with Winnovative PDF Next in PHP
 
-The 11 samples for this topic are complete in `references/examples.md`.
+The 13 samples for this topic are complete in `references/examples.md`.
 
 Topic page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-php.htm
 
@@ -6745,6 +7273,26 @@ if err := tagger.SaveToFile("created-tagged.pdf"); err != nil {
 }
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```go
+optimizer := winnovativenext.NewPdfOptimizer()
+if err := optimizer.OptimizeFileToFile("merged.pdf", "merged-small.pdf", ""); err != nil {
+	return err
+}
+saved := optimizer.Result().OriginalSize - optimizer.Result().OptimizedSize
+```
+
+```go
+archiver := winnovativenext.NewPdfStandardConverter()
+archiver.PdfStandard = winnovativenext.PdfStandardPdfA2b
+if err := archiver.ConvertFileToFile("created.pdf", "created-archive.pdf", ""); err != nil {
+	return err
+}
+issues := archiver.Result().RemainingIssues
+```
+
 ## Deadlines and cancellation
 Each method that sends a request to the service, whether a conversion, a save or another operation, comes with a second form named with the `Context` suffix; `ConvertHtmlContext`, `ConvertToPdfContext` and `SaveContext` are examples. That form accepts a `context.Context` as the first argument. The call stops when the context is cancelled or when its deadline passes. No second form of this kind exists for methods that read or write a file, for example `ConvertFileToPdfFile` and `SaveToFile`.
 
@@ -6788,13 +7336,14 @@ The following are configured a single time on the service and never in the code:
 - A service call returns an error and so does a function that reads or writes a file: check that error each time.
 - Configure the connection a single time when the application starts. Leave out any licensing call and never make up an API key. If the service uses a key, take it from the environment.
 - Use the table above to translate the C# samples found in the other skills, since the names, the meaning and the defaults of the options match the .NET library.
+- Keep the service at the version of the library. An older service has no knowledge of operations introduced later, for instance the size reduction and the PDF/A conversion that came with 21.4.
 - Member names are never guessed. If the samples here and `references/examples.md` do not show a member, find it in the [Go library API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-go/index.html) and add a link to it.
 
 Documentation: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-go.htm, https://www.winnovative-software.com/help/winnovative-pdf-next-client-go/index.html
 
 ## First steps with Winnovative PDF Next in Go
 
-`references/examples.md` holds the 12 samples that belong to this topic, each one in full.
+`references/examples.md` holds the 14 samples that belong to this topic, each one in full.
 
 Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-go.htm
 
@@ -6967,6 +7516,21 @@ using (var tagger = new PdfTagger("created.pdf"))
 }
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```csharp
+var optimizer = new PdfOptimizer();
+optimizer.OptimizeToFile("merged.pdf", "merged-small.pdf");
+long saved = optimizer.Result.OriginalSize - optimizer.Result.OptimizedSize;
+```
+
+```csharp
+var archiver = new PdfStandardConverter { PdfStandard = PdfStandard.PdfA2b };
+archiver.ConvertToFile("created.pdf", "created-archive.pdf");
+var issues = archiver.Result.RemainingIssues;
+```
+
 ## Calling asynchronously
 Both kinds of method from the library are present in the client: synchronous and asynchronous. An asynchronous method is named with the `Async` suffix, and what it returns is a `Task`.
 
@@ -7007,6 +7571,7 @@ Nothing else differs between the two packages: classes, properties, default valu
 
 ## Library-only members
 - Everything that acts on the machine where the engine runs. This covers the settings for license and installation, the loader program paths, the switches for GPU and for local access, font registration, the persistent renderer, the `OnPageRendering` callback, and signing done with a certificate object or with an external signer.
+- Printing PDF documents with `PdfPrinter`, and the `PdfPageSize` constructor whose width and height have decimals.
 - `ExtractImagesToFile`.
 - Those variants of `ConvertToImageFiles` whose input is a page range, a file or a stream. In the client, `ConvertToImageFiles` builds every file name from the prefix you pass and then the page number.
 - In the RTF converters, `ConvertStreamToPdfFile` and `ConvertStreamToMarkdownFile`.
@@ -7018,6 +7583,7 @@ The service, and never the application code, is where the following are configur
 ## Rules when you generate code
 - For a .NET application that runs on Windows, Linux or macOS, choose the Winnovative PDF Next library, whose namespace is `Winnovative.Pdf.Next`. Choose `Winnovative.Pdf.Next.Client` in these cases only: the library cannot be used there, or the user asked for the client.
 - A single project must never reference both the client and the library.
+- Keep the service at the version of the client. An older service has no knowledge of operations introduced later.
 - Assign `ServiceConnection.Default` a single time, at startup. Leave out any licensing call. Never make up an API key: if the service works with a key, the code reads it from the environment.
 - All remaining code is library code. Follow the other skills in this repository and only swap the namespace for `Winnovative.Pdf.Next.Client`.
 - Members named in the list above must not appear in client code. For a member that the samples here do not show, find it in the [.NET client API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-dotnet/index.html) and add a link to it.
@@ -7026,7 +7592,7 @@ Documentation: https://www.winnovative-software.com/help/winnovative-pdf-next-do
 
 ## Winnovative PDF Next Client for .NET
 
-You find the complete code for all 2 samples in this topic in `references/examples.md`.
+You find the complete code for all 4 samples in this topic in `references/examples.md`.
 
 Read the whole topic at https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/winnovative-pdf-next-client-for-dotnet.htm
 

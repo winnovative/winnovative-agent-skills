@@ -166,6 +166,21 @@ using (var tagger = new PdfTagger("created.pdf"))
 }
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```csharp
+var optimizer = new PdfOptimizer();
+optimizer.OptimizeToFile("merged.pdf", "merged-small.pdf");
+long saved = optimizer.Result.OriginalSize - optimizer.Result.OptimizedSize;
+```
+
+```csharp
+var archiver = new PdfStandardConverter { PdfStandard = PdfStandard.PdfA2b };
+archiver.ConvertToFile("created.pdf", "created-archive.pdf");
+var issues = archiver.Result.RemainingIssues;
+```
+
 ## Calling asynchronously
 Both kinds of method from the library are present in the client: synchronous and asynchronous. An asynchronous method is named with the `Async` suffix, and what it returns is a `Task`.
 
@@ -206,6 +221,7 @@ Nothing else differs between the two packages: classes, properties, default valu
 
 ## Library-only members
 - Everything that acts on the machine where the engine runs. This covers the settings for license and installation, the loader program paths, the switches for GPU and for local access, font registration, the persistent renderer, the `OnPageRendering` callback, and signing done with a certificate object or with an external signer.
+- Printing PDF documents with `PdfPrinter`, and the `PdfPageSize` constructor whose width and height have decimals.
 - `ExtractImagesToFile`.
 - Those variants of `ConvertToImageFiles` whose input is a page range, a file or a stream. In the client, `ConvertToImageFiles` builds every file name from the prefix you pass and then the page number.
 - In the RTF converters, `ConvertStreamToPdfFile` and `ConvertStreamToMarkdownFile`.
@@ -217,6 +233,7 @@ The service, and never the application code, is where the following are configur
 ## Rules when you generate code
 - For a .NET application that runs on Windows, Linux or macOS, choose the Winnovative PDF Next library, whose namespace is `Winnovative.Pdf.Next`. Choose `Winnovative.Pdf.Next.Client` in these cases only: the library cannot be used there, or the user asked for the client.
 - A single project must never reference both the client and the library.
+- Keep the service at the version of the client. An older service has no knowledge of operations introduced later.
 - Assign `ServiceConnection.Default` a single time, at startup. Leave out any licensing call. Never make up an API key: if the service works with a key, the code reads it from the environment.
 - All remaining code is library code. Follow the other skills in this repository and only swap the namespace for `Winnovative.Pdf.Next.Client`.
 - Members named in the list above must not appear in client code. For a member that the samples here do not show, find it in the [.NET client API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-dotnet/index.html) and add a link to it.
@@ -225,7 +242,7 @@ Documentation: https://www.winnovative-software.com/help/winnovative-pdf-next-do
 
 ## Winnovative PDF Next Client for .NET
 
-You find the complete code for all 2 samples in this topic in `references/examples.md`.
+You find the complete code for all 4 samples in this topic in `references/examples.md`.
 
 Read the whole topic at https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/winnovative-pdf-next-client-for-dotnet.htm
 

@@ -1765,7 +1765,7 @@ namespace Winnovative_Next_AspNetDemo.Controllers.PDF_Editor
 
 Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/add-html-to-existing-pdf.htm
 
-### Render HTML Content in an Edited Document
+### Position, Width and Continuation
 
 ```csharp
 using PdfEditor pdfEditor = new PdfEditor(inputPdfBytes, null);
@@ -1787,7 +1787,18 @@ int lastPage = htmlRenderInfo.LastPageNumber;
 float crtYPos = htmlRenderInfo.LastPageRectangle.Bounds.Bottom + 15;
 ```
 
-### Set the Converter and Retrieve the Positions of the HTML Elements
+```csharp
+PdfHtmlElement boxContent = new PdfHtmlElement("<p style=\"font-size: 12px\">Approved by the reviewer</p>", null)
+{
+    X = 380,
+    Y = 700,
+    Width = 180,
+    LayoutAtElementWidth = true
+};
+pdfEditor.AddHtml(1, boxContent);
+```
+
+### Converter Settings and Element Positions
 
 ```csharp
 htmlElement.Converter.MediaType = "print";
@@ -2728,5 +2739,70 @@ private static int PageNumberAfterMove(int pageNumber, int movedPage, int newPag
     if (newPage <= pageNumber && pageNumber < movedPage)
         return pageNumber + 1;
     return pageNumber;
+}
+```
+
+## Set the Page Boxes of Existing PDF
+
+Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/set-page-boxes-of-existing-pdf.htm
+
+### Set or Remove a Box
+
+```csharp
+using PdfEditor pdfEditor = new PdfEditor(inputPdfBytes, null);
+
+PdfRectangleF mediaBox = pdfEditor.GetPdfPageInfo(1).MediaBox;
+
+// The rectangle is measured from the top left corner of the media box
+pdfEditor.SetPageBox(1, PdfPageBox.CropBox, new PdfRectangleF(0, 0, mediaBox.Width, mediaBox.Height / 2));
+
+byte[] outPdfBytes = pdfEditor.Save();
+```
+
+```csharp
+// The page is displayed again with its whole media box
+pdfEditor.SetPageBox(1, PdfPageBox.CropBox, null);
+```
+
+### Code Sample - Prepare the Pages of a Document for Printing
+
+```csharp
+using System;
+
+// Use Winnovative Namespace
+using Winnovative.Pdf.Next;
+
+namespace PdfPageBoxesSample
+{
+    public static class Program
+    {
+        public static void Main()
+        {
+            // Set the license key received after purchase to use the library in licensed mode; leave it commented for demo mode
+            // Licensing.LicenseKey = "your-license-key";
+
+            // Bleed margin of 9 points (1/8 inch) around the finished page
+            const float bleed = 9;
+
+            using PdfEditor pdfEditor = new PdfEditor("Brochure.pdf", null);
+
+            for (int pageNumber = 1; pageNumber <= pdfEditor.PageCount; pageNumber++)
+            {
+                PdfRectangleF mediaBox = pdfEditor.GetPdfPageInfo(pageNumber).MediaBox;
+
+                // The finished page is the media box without the bleed margin
+                PdfRectangleF trimBox = new PdfRectangleF(bleed, bleed, mediaBox.Width - 2 * bleed, mediaBox.Height - 2 * bleed);
+                pdfEditor.SetPageBox(pageNumber, PdfPageBox.TrimBox, trimBox);
+
+                // The content can extend to the edge of the media box
+                pdfEditor.SetPageBox(pageNumber, PdfPageBox.BleedBox, new PdfRectangleF(0, 0, mediaBox.Width, mediaBox.Height));
+
+                PdfPageInfo pageInfo = pdfEditor.GetPdfPageInfo(pageNumber);
+                Console.WriteLine("Page {0}: trim box {1} x {2} points", pageNumber, pageInfo.TrimBox.Width, pageInfo.TrimBox.Height);
+            }
+
+            pdfEditor.SaveToFile("Brochure_Print.pdf");
+        }
+    }
 }
 ```

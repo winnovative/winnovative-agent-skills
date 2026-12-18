@@ -35,6 +35,18 @@ foreach (PdfTextMatch match in pdfRedactor.FindPersonalData(PdfPersonalDataTypes
 }
 ```
 
+### Search Asynchronously
+
+```csharp
+using PdfRedactor pdfRedactor = new PdfRedactor(inputPdfBytes, password);
+
+List<PdfTextMatch> names = await pdfRedactor.FindTextAsync("Jane Smith", false, true, cancellationToken);
+List<PdfTextMatch> cards = await pdfRedactor.FindPersonalDataAsync(PdfPersonalDataTypes.PaymentCardNumber, cancellationToken);
+
+foreach (PdfTextMatch match in names)
+    pdfRedactor.AddRedaction(match);
+```
+
 ### Redaction Marks for a Review
 
 ```csharp
@@ -726,6 +738,93 @@ namespace Winnovative_Next_AspNetDemo.Controllers.Redact_PDF
             model.PdfFileUrl = rootUrl + "/DemoAppFiles/Input/PDF_Files/Document_with_Redaction_Marks.pdf";
 
             return model;
+        }
+    }
+}
+```
+
+## Get the Text Lines and Words of PDF Pages with Their Positions
+
+Topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/get-text-lines-and-words-from-pdf.htm
+
+### Get the Lines of a Page
+
+```csharp
+using PdfRedactor pdfRedactor = new PdfRedactor(inputPdfBytes, null);
+
+foreach (PdfTextLine line in pdfRedactor.GetTextLines(1))
+{
+    Console.WriteLine("{0} at ({1}, {2})", line.Text, line.Bounds.X, line.Bounds.Y);
+
+    foreach (PdfTextWord word in line.Words)
+        Console.WriteLine("    {0}: {1} x {2} points", word.Text, word.Bounds.Width, word.Bounds.Height);
+}
+```
+
+### Read the Value Next to a Label
+
+```csharp
+string invoiceNumber = null;
+
+foreach (PdfTextLine line in pdfRedactor.GetTextLines(1))
+{
+    for (int i = 0; i < line.Words.Count - 1; i++)
+    {
+        if (line.Words[i].Text == "Invoice:")
+        {
+            // The word that follows the label in reading order
+            invoiceNumber = line.Words[i + 1].Text;
+            break;
+        }
+    }
+
+    if (invoiceNumber != null)
+        break;
+}
+```
+
+### Code Sample - Extract the Text Lines and Words of a PDF
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+// Use Winnovative Namespace
+using Winnovative.Pdf.Next;
+
+namespace PdfTextLinesSample
+{
+    public static class Program
+    {
+        public static void Main()
+        {
+            // Set the license key received after purchase to use the library in licensed mode; leave it commented for demo mode
+            // Licensing.LicenseKey = "your-license-key";
+
+            byte[] inputPdfBytes = File.ReadAllBytes("Invoice.pdf");
+
+            using PdfRedactor pdfRedactor = new PdfRedactor(inputPdfBytes, null);
+
+            for (int pageNumber = 1; pageNumber <= pdfRedactor.PageCount; pageNumber++)
+            {
+                List<PdfTextLine> lines = pdfRedactor.GetTextLines(pageNumber);
+                Console.WriteLine("Page {0}: {1} lines", pageNumber, lines.Count);
+
+                foreach (PdfTextLine line in lines)
+                {
+                    Console.WriteLine("  [{0:0.#}, {1:0.#}, {2:0.#}, {3:0.#}] {4}",
+                        line.Bounds.Left, line.Bounds.Top, line.Bounds.Right, line.Bounds.Bottom, line.Text);
+
+                    foreach (PdfTextWord word in line.Words)
+                    {
+                        // The corners of the word along the direction of its text
+                        PdfQuadF quad = word.Quad;
+                        Console.WriteLine("      {0} from ({1:0.#}, {2:0.#}) to ({3:0.#}, {4:0.#})", word.Text,
+                            quad.TopLeft.X, quad.TopLeft.Y, quad.BottomRight.X, quad.BottomRight.Y);
+                    }
+                }
+            }
         }
     }
 }

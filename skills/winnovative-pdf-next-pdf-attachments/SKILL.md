@@ -1,6 +1,6 @@
 ---
 name: winnovative-pdf-next-pdf-attachments
-description: "Attach files to a PDF using Winnovative PDF Next: attachments at document level, attachment annotations a reader can click, MIME types, icons for attachments, and the relationship values of PDF/A-3 and PDF/A-4f (Data, Source, Alternative, Supplement) that hybrid documents like electronic invoices need."
+description: "Attach files to a PDF using Winnovative PDF Next: attachments at document level, attachment annotations a reader can click, MIME types, icons for attachments, and the relationship values of PDF/A-3 and PDF/A-4f (Data, Source, Alternative, Supplement) that hybrid documents like electronic invoices need; how the files attached to an existing PDF are listed, extracted and removed."
 ---
 
 # File attachments and embedded files in Winnovative PDF Next
@@ -15,8 +15,9 @@ Namespace: `Winnovative.Pdf.Next`. One NuGet package, chosen by target platform,
 - **`PdfFileAttachmentAnnotation`**: A file attachment that a specific page of the PDF shows as an icon the reader can click. A click on that icon opens the attached file or extracts it. The f...
 - **`PdfAttachmentIcon`**: The icon that a PDF page displays for an attachment annotation
 - **`PdfAttachmentRelationship`**: How an attached file relates to the PDF document hosting it, as the PDF/A-3 and PDF/A-4 specifications define it
+- **`PdfEmbeddedFile`**: A file attached to an existing PDF document, given by GetEmbeddedFiles of the editor; its content is readable as long as the editor is open
 
-There are 4 types with 35 public members. The shipped summaries and the complete list of members are in `references/api.md`. If a member name is not in that file, do not guess it.
+There are 5 types with 43 public members. The shipped summaries and the complete list of members are in `references/api.md`. If a member name is not in that file, do not guess it.
 
 ## Attachments Added to a Generated PDF
 
@@ -108,6 +109,39 @@ pdfDocument.AddFileAttachment(textAttachment);
 All 4 samples of the topic are in `references/examples.md`, complete.
 
 Whole topic: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/create-pdf-documents-with-file-attachments.htm
+
+## Files that an existing PDF already carries
+
+`PdfEditor.GetEmbeddedFiles` gives the files that were attached to the document when it was opened. Files of the Attachments panel and files shown as icons on pages are both included. Each one is a `PdfEmbeddedFile` with the `FileName`, `Description`, `MimeType`, `Relationship`, `InAttachmentsPanel` and `PageNumber` properties. Read its content with `GetData` or store it on disk with `SaveToFile`, and delete it from the document with `PdfEditor.RemoveEmbeddedFile`. When the files are stored in a folder, form the path out of the bare file name, `Path.GetFileName` being one way. `PdfMerge.KeepSourceAttachments` is the switch that preserves the attached files of documents joined by `PdfMerge`.
+
+### Extract the Content of a File
+
+```csharp
+using PdfEditor pdfEditor = new PdfEditor(inputPdfBytes, null);
+
+foreach (PdfEmbeddedFile embeddedFile in pdfEditor.GetEmbeddedFiles())
+{
+    // Keep only the name part of the file name written in the document
+    string safeName = Path.GetFileName(embeddedFile.FileName);
+    embeddedFile.SaveToFile(Path.Combine(outputFolder, safeName));
+}
+```
+
+### Remove an Attached File
+
+```csharp
+foreach (PdfEmbeddedFile embeddedFile in pdfEditor.GetEmbeddedFiles())
+{
+    if (embeddedFile.Relationship != PdfAttachmentRelationship.Source)
+        pdfEditor.RemoveEmbeddedFile(embeddedFile);
+}
+
+byte[] outPdfBytes = pdfEditor.Save();
+```
+
+The 3 complete samples of this topic: `references/examples.md`.
+
+Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/list-extract-and-remove-embedded-files.htm
 
 ## Rules the samples all follow
 

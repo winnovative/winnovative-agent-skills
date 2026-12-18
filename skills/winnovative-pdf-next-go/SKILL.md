@@ -1,6 +1,6 @@
 ---
 name: winnovative-pdf-next-go
-description: "Call Winnovative PDF Next from Go code: how to add the Go module and connect to the Self-hosted Service, convert HTML, Word and Markdown to PDF, convert HTML to Markdown and to image, create, edit, merge and split PDF documents, extract text, render PDF to images, redact, tag PDF, cancel with a context and handle errors."
+description: "Call Winnovative PDF Next from Go code: how to add the Go module and connect to the Self-hosted Service, convert HTML, Word and Markdown to PDF, convert HTML to Markdown and to image, create, edit, merge and split PDF documents, extract text, render PDF to images, redact, tag PDF, cancel with a context and handle errors; also how to make a PDF smaller and how to bring it to PDF/A."
 ---
 
 # Winnovative PDF Next for Go applications
@@ -249,6 +249,26 @@ if err := tagger.SaveToFile("created-tagged.pdf"); err != nil {
 }
 ```
 
+## Smaller PDF files and PDF/A
+`PdfOptimizer` shrinks an existing PDF document and leaves the look of its pages untouched, and `PdfStandardConverter` brings an existing PDF document to PDF/A. Both report on their work in a result: the size before and the size after for the first, the issues still open after the conversion for the second.
+
+```go
+optimizer := winnovativenext.NewPdfOptimizer()
+if err := optimizer.OptimizeFileToFile("merged.pdf", "merged-small.pdf", ""); err != nil {
+	return err
+}
+saved := optimizer.Result().OriginalSize - optimizer.Result().OptimizedSize
+```
+
+```go
+archiver := winnovativenext.NewPdfStandardConverter()
+archiver.PdfStandard = winnovativenext.PdfStandardPdfA2b
+if err := archiver.ConvertFileToFile("created.pdf", "created-archive.pdf", ""); err != nil {
+	return err
+}
+issues := archiver.Result().RemainingIssues
+```
+
 ## Deadlines and cancellation
 Each method that sends a request to the service, whether a conversion, a save or another operation, comes with a second form named with the `Context` suffix; `ConvertHtmlContext`, `ConvertToPdfContext` and `SaveContext` are examples. That form accepts a `context.Context` as the first argument. The call stops when the context is cancelled or when its deadline passes. No second form of this kind exists for methods that read or write a file, for example `ConvertFileToPdfFile` and `SaveToFile`.
 
@@ -292,13 +312,14 @@ The following are configured a single time on the service and never in the code:
 - A service call returns an error and so does a function that reads or writes a file: check that error each time.
 - Configure the connection a single time when the application starts. Leave out any licensing call and never make up an API key. If the service uses a key, take it from the environment.
 - Use the table above to translate the C# samples found in the other skills, since the names, the meaning and the defaults of the options match the .NET library.
+- Keep the service at the version of the library. An older service has no knowledge of operations introduced later, for instance the size reduction and the PDF/A conversion that came with 21.4.
 - Member names are never guessed. If the samples here and `references/examples.md` do not show a member, find it in the [Go library API reference](https://www.winnovative-software.com/help/winnovative-pdf-next-client-go/index.html) and add a link to it.
 
 Documentation: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-go.htm, https://www.winnovative-software.com/help/winnovative-pdf-next-client-go/index.html
 
 ## First steps with Winnovative PDF Next in Go
 
-`references/examples.md` holds the 12 samples that belong to this topic, each one in full.
+`references/examples.md` holds the 14 samples that belong to this topic, each one in full.
 
 Documentation page: https://www.winnovative-software.com/help/winnovative-pdf-next-dotnet/html/getting-started-in-go.htm
 

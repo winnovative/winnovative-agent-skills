@@ -64,7 +64,7 @@ A bookmark of the document outline. A bookmark opens a location in a page of the
 - `Color`: The color of the bookmark title, or null for the default color of the viewer
 - `Italic`: True when the bookmark title is displayed in italic. The default is false
 - `Location`: The location and zoom shown in the page. When null, the viewer shows the top of the page with the current zoom
-- `Open`: True when the child bookmarks are displayed expanded when the document is opened. The default is true
+- `Open`: True when the child bookmarks are displayed expanded when the document is opened. A bookmark without children has no such state in a PDF document, so it is always read back as true. The default is true
 - `PageNumber`: The 1-based number of the page the bookmark opens, or 0 when the bookmark opens a web address or has no destination
 - `Parent`: The bookmark this bookmark is a child of, or null for a top level bookmark
 - `Title`: The text displayed in the outline

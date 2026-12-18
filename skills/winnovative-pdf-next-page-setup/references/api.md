@@ -63,7 +63,9 @@ This class represents a PDF page size
 ### Properties
 
 - `Height`: Gets or sets the page height in points. 1 point is 1/72 inch
+- `HeightF`: Gets the page height in points with its decimals. 1 point is 1/72 inch
 - `Width`: Gets or sets the page width in points. 1 point is 1/72 inch
+- `WidthF`: Gets the page width in points with its decimals. 1 point is 1/72 inch
 
 ### Fields and values
 
