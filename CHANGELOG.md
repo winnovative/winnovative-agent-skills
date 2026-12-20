@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+- Web application samples: a document URL coming from a request is fetched only when it is an http or https address.
+- AWS sample: the application port is opened for the caller address, not for all addresses.
+
 ## 1.1.0
 - Updated for Winnovative PDF Next 21.4.
 - Three skills added: `PdfOptimizer` for smaller PDF files, `PdfStandardConverter` for bringing existing PDF documents to PDF/A, and `PdfPrinter` for printing PDF documents.

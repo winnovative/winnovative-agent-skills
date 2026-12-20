@@ -307,18 +307,15 @@ namespace Winnovative_Next_AspNetDemo.Controllers.Word_to_PDF
                 if (string.IsNullOrWhiteSpace(wordUrl))
                     throw new Exception("No Word file provided: upload a file or specify a URL");
 
+                // The address comes from the request, so only http and https are allowed and no server file can be read.
+                // A production application should also restrict the allowed hosts.
+                if (!wordUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase) && !wordUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                    throw new Exception("Only http:// and https:// URLs are accepted");
+
                 try
                 {
-                    if (wordUrl.StartsWith("file://", StringComparison.OrdinalIgnoreCase))
-                    {
-                        string localPath = new Uri(wordUrl).LocalPath;
-                        inputWordBytes = await System.IO.File.ReadAllBytesAsync(localPath);
-                    }
-                    else
-                    {
-                        using var httpClient = new System.Net.Http.HttpClient();
-                        inputWordBytes = await httpClient.GetByteArrayAsync(wordUrl);
-                    }
+                    using var httpClient = new System.Net.Http.HttpClient();
+                    inputWordBytes = await httpClient.GetByteArrayAsync(wordUrl);
                 }
                 catch (Exception ex)
                 {
@@ -520,18 +517,15 @@ namespace Winnovative_Next_AspNetDemo.Controllers.Excel_to_PDF
                 if (string.IsNullOrWhiteSpace(excelUrl))
                     throw new Exception("No Excel file provided: upload a file or specify a URL");
 
+                // The address comes from the request, so only http and https are allowed and no server file can be read.
+                // A production application should also restrict the allowed hosts.
+                if (!excelUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase) && !excelUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                    throw new Exception("Only http:// and https:// URLs are accepted");
+
                 try
                 {
-                    if (excelUrl.StartsWith("file://", StringComparison.OrdinalIgnoreCase))
-                    {
-                        string localPath = new Uri(excelUrl).LocalPath;
-                        inputExcelBytes = await System.IO.File.ReadAllBytesAsync(localPath);
-                    }
-                    else
-                    {
-                        using var httpClient = new System.Net.Http.HttpClient();
-                        inputExcelBytes = await httpClient.GetByteArrayAsync(excelUrl);
-                    }
+                    using var httpClient = new System.Net.Http.HttpClient();
+                    inputExcelBytes = await httpClient.GetByteArrayAsync(excelUrl);
                 }
                 catch (Exception ex)
                 {
@@ -711,18 +705,15 @@ namespace Winnovative_Next_AspNetDemo.Controllers.RTF_to_PDF
                 if (string.IsNullOrWhiteSpace(rtfUrl))
                     throw new Exception("No RTF file provided: upload a file or specify a URL");
 
+                // The address comes from the request, so only http and https are allowed and no server file can be read.
+                // A production application should also restrict the allowed hosts.
+                if (!rtfUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase) && !rtfUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                    throw new Exception("Only http:// and https:// URLs are accepted");
+
                 try
                 {
-                    if (rtfUrl.StartsWith("file://", StringComparison.OrdinalIgnoreCase))
-                    {
-                        string localPath = new Uri(rtfUrl).LocalPath;
-                        inputRtfBytes = await System.IO.File.ReadAllBytesAsync(localPath);
-                    }
-                    else
-                    {
-                        using var httpClient = new System.Net.Http.HttpClient();
-                        inputRtfBytes = await httpClient.GetByteArrayAsync(rtfUrl);
-                    }
+                    using var httpClient = new System.Net.Http.HttpClient();
+                    inputRtfBytes = await httpClient.GetByteArrayAsync(rtfUrl);
                 }
                 catch (Exception ex)
                 {
@@ -947,18 +938,15 @@ namespace Winnovative_Next_AspNetDemo.Controllers.PDF_to_Markdown
                 if (string.IsNullOrWhiteSpace(pdfUrl))
                     throw new Exception("No PDF file provided: upload a file or specify a URL");
 
+                // The address comes from the request, so only http and https are allowed and no server file can be read.
+                // A production application should also restrict the allowed hosts.
+                if (!pdfUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase) && !pdfUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                    throw new Exception("Only http:// and https:// URLs are accepted");
+
                 try
                 {
-                    if (pdfUrl.StartsWith("file://", StringComparison.OrdinalIgnoreCase))
-                    {
-                        string localPath = new Uri(pdfUrl).LocalPath;
-                        inputPdfBytes = await System.IO.File.ReadAllBytesAsync(localPath);
-                    }
-                    else
-                    {
-                        using var httpClient = new System.Net.Http.HttpClient();
-                        inputPdfBytes = await httpClient.GetByteArrayAsync(pdfUrl);
-                    }
+                    using var httpClient = new System.Net.Http.HttpClient();
+                    inputPdfBytes = await httpClient.GetByteArrayAsync(pdfUrl);
                 }
                 catch (Exception ex)
                 {
@@ -1178,18 +1166,15 @@ namespace Winnovative_Next_AspNetDemo.Controllers.PDF_to_Markdown
                 if (string.IsNullOrWhiteSpace(pdfUrl))
                     throw new Exception("No PDF file provided: upload a file or specify a URL");
 
+                // The address comes from the request, so only http and https are allowed and no server file can be read.
+                // A production application should also restrict the allowed hosts.
+                if (!pdfUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase) && !pdfUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                    throw new Exception("Only http:// and https:// URLs are accepted");
+
                 try
                 {
-                    if (pdfUrl.StartsWith("file://", StringComparison.OrdinalIgnoreCase))
-                    {
-                        string localPath = new Uri(pdfUrl).LocalPath;
-                        inputPdfBytes = await System.IO.File.ReadAllBytesAsync(localPath);
-                    }
-                    else
-                    {
-                        using var httpClient = new System.Net.Http.HttpClient();
-                        inputPdfBytes = await httpClient.GetByteArrayAsync(pdfUrl);
-                    }
+                    using var httpClient = new System.Net.Http.HttpClient();
+                    inputPdfBytes = await httpClient.GetByteArrayAsync(pdfUrl);
                 }
                 catch (Exception ex)
                 {
