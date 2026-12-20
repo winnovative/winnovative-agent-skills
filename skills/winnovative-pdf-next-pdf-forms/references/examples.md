@@ -729,6 +729,7 @@ namespace Winnovative_Next_AspNetDemo.Controllers.PDF_Editor
                 // The values typed in the demo page are set field by field; a field missing from the loaded document is skipped
                 SetValue(form, "fullName", model.FullName);
                 SetValue(form, "email", model.Email);
+                // No input of the demo page feeds the access code, so the sample writes a fixed value; replace it with your own
                 SetValue(form, "accessCode", "A1B2C3");
                 SetValue(form, "country", model.Country);
                 SetValue(form, "ticketType", model.TicketType);

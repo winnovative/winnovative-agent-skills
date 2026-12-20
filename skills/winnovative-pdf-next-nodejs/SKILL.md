@@ -222,7 +222,7 @@ try {
 - The promise from a conversion to PDF resolves to a `Uint8Array`. When the output is text or Markdown, the resolved value is a string.
 
 ## What you configure on the service
-Code does not set the license key, the font registration, or the access that the converter has to local files and to network hosts. All of that is set once on the service; the `winnovative-pdf-next-self-hosted-service` skill has the details. You will not find a licensing call in the library. A service with no license key puts a demo watermark on the documents.
+Code does not set the license key, the font registration, or the access that the converter has to local files and to network hosts. All of that is set once on the service; the `winnovative-pdf-next-self-hosted-service` skill has the details. You will not find a licensing call in the library. A service with no license key puts a demo watermark on the documents. Sending local resources is unrelated to these settings: there the library reads a page from the application's own computer, together with the files it references, and puts them in the request.
 
 ## Rules to apply in generated code
 - The package to install is `@winnovative/next-client`. Use named imports for its classes.

@@ -234,7 +234,7 @@ try {
 - Put `PdfDocument`, `PdfEditor`, `PdfMerge` and `PdfTagger` objects in a `try` with resources.
 
 ## Configuration held by the service
-Do not set the license key, register fonts, or grant the converter access to local files and network hosts in the code. Each of these is configured once on the service, as the `winnovative-pdf-next-self-hosted-service` skill shows. The library offers no call for licensing. Documents are marked with a demo watermark as long as the service lacks a license key.
+Do not set the license key, register fonts, or grant the converter access to local files and network hosts in the code. Each of these is configured once on the service, as the `winnovative-pdf-next-self-hosted-service` skill shows. The library offers no call for licensing. Documents are marked with a demo watermark as long as the service lacks a license key. Sending local resources is unrelated to these settings: there the library reads a page from the application's own computer, together with the files it references, and puts them in the request.
 
 ## What generated code must follow
 - The dependency is `com.winnovative-software:winnovative-next-client` in version `21.4.1`, and the import is `com.winnovative.next.client.*`.

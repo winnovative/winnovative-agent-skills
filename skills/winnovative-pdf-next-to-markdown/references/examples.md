@@ -132,6 +132,7 @@ namespace Winnovative_Next_AspNetDemo.Controllers.HTML_to_Markdown
             string markdown = null;
             if (model.HtmlPageSource == "Url")
             {
+                // This URL is entered in the demo page; when users of your application supply it, check the host against the ones you allow
                 string url = model.Url;
 
                 // Convert the HTML page given by an URL to Markdown

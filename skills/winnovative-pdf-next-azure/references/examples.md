@@ -202,12 +202,13 @@ docker build --platform linux/amd64 -t pdf-app .
 
 ```bash
 az group create --name pdf-app-rg --location eastus
+# The registry admin account is used to keep these steps few. For production, assign the application a managed
+# identity that has the AcrPull role and leave --admin-enabled out
 az acr create --resource-group pdf-app-rg --name myregistry --sku Basic --admin-enabled true
-az acr credential show --name myregistry --query "passwords[0].value" -o tsv
 ```
 
 ```bash
-docker login myregistry.azurecr.io -u myregistry
+az acr login --name myregistry
 docker tag pdf-app myregistry.azurecr.io/pdf-app:1
 docker push myregistry.azurecr.io/pdf-app:1
 ```

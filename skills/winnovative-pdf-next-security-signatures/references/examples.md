@@ -88,6 +88,7 @@ namespace Winnovative_Next_AspNetDemo.Controllers.HTML_to_PDF
             {
                 // A user password is set but the owner password is not set or the permissions are not the default ones
                 // Set a default owner password
+                // The value below is only a sample. In your application take the owner password from your configuration
                 htmlToPdfConverter.PdfSecurityOptions.OwnerPassword = "owner";
             }
 
@@ -235,6 +236,7 @@ namespace Winnovative_Next_AspNetDemo.Controllers.HTML_to_PDF
                 // Additional trusted certificate authority certificates complete the chain of a certificate whose
                 // issuers are not in the certificate stores and the chains embedded by the long term profiles.
                 // The self-signed sample certificate is given here as its own authority
+                // Do this only with the sample certificate; a real one needs the certificates of the authority that issued it
                 X509Certificate2 trustedCertificate = LoadCertificate(certificateFilePath, "winnovative");
                 htmlToPdfConverter.DigitalSignature.TrustedCaCertificates = new[] { trustedCertificate.RawData };
             }
@@ -521,6 +523,7 @@ namespace Winnovative_Next_AspNetDemo.Controllers.PDF_Editor
             {
                 // Additional trusted certificate authority certificates complete the chains embedded by the long term
                 // profiles. The self-signed sample certificate is given here as its own authority
+                // Do this only with the sample certificate; a real one needs the certificates of the authority that issued it
                 digitalSignature.TrustedCaCertificates = new[] { LoadCertificate(certificateFilePath, "winnovative").RawData };
             }
 

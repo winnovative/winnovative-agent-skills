@@ -304,7 +304,7 @@ case err != nil:
 - These functions take the document password as an argument. Pass an empty value if the document has no password.
 
 ## Settings that belong to the service
-The following are configured a single time on the service and never in the code: the license key, the font registration, and the converter's access to local files and to network hosts. The `winnovative-pdf-next-self-hosted-service` skill explains them. No licensing call exists in the library. If the service has no license key, a demo watermark appears on the documents.
+The following are configured a single time on the service and never in the code: the license key, the font registration, and the converter's access to local files and to network hosts. The `winnovative-pdf-next-self-hosted-service` skill explains them. No licensing call exists in the library. If the service has no license key, a demo watermark appears on the documents. Sending local resources is unrelated to these settings: there the library reads a page from the application's own computer, together with the files it references, and puts them in the request.
 
 ## Rules when generating code
 - The import is `github.com/winnovative/winnovative-next-client-go/v21/winnovativenext`. Note that `/v21` is the last part of the module path.

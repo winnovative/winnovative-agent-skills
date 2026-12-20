@@ -27,10 +27,10 @@ Start by asking which call is used (`ConvertUrl` / `ConvertHtml`), on which plat
 | Screen styles only, `@media print` has no effect | screen is the default media type | `MediaType = "print"` |
 | Substituted fonts, boxes for Unicode text | the server lacks the font | add the fonts to the server, or embed web fonts in the HTML (`@font-face`, WOFF2); fonts in use are embedded as subsets by the converter automatically |
 | Right-to-left text, Arabic, Indic, Thai | - | the Chromium engine supports them; set `dir="rtl"` / the right `lang`, with fonts that have the glyphs |
-| Certificate error on an HTTPS page | internal CA or self-signed certificate | `IgnoreCertificateErrors = true` for development, or add the CA to the server |
+| Certificate error on an HTTPS page | internal CA or self-signed certificate | add the CA to the server; keep `IgnoreCertificateErrors = true` for development and for your own pages only |
 | Page reachable only via a proxy | proxy not configured | `converter.ProxyOptions.Type = NetworkProxyType.Http`, `HostName`, `PortNumber`, plus `Username`/`Password` if the proxy asks for authentication |
 | Login required by the page | credentials missing | user name and password in `AuthenticationOptions`, or pass the session on: `HttpRequestCookies.Add(...)`, `HttpRequestHeaders.Add("Authorization", ...)`; the browser session is **not** shared with the converter automatically |
-| Blocked mixed content | HTTP resources loaded by an HTTPS page | `AllowInsecureContent = true` |
+| Blocked mixed content | HTTP resources loaded by an HTTPS page | serve those resources over HTTPS, or set `AllowInsecureContent = true` when you trust the page |
 | Unwanted links in the PDF | - | links are taken from the HTML: delete the anchors or neutralise them in CSS/HTML ahead of the conversion |
 | Landscape or a custom size | - | `converter.FitBrowserWindowToPage(PdfPageSize.A4, PdfPageOrientation.Landscape)`; a custom size is `new PdfPageSize(width, height)` in points, given to the layout method |
 | Other PDFs joined to the result | - | `o.AddStartPdf(pdfBytes)` / `o.AddEndPdf(pdfBytes)` ahead of the conversion, or `PdfMerge` after it (the `winnovative-pdf-next-pdf-merge` skill explains this) |

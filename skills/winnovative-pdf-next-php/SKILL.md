@@ -239,7 +239,7 @@ try {
 - A method whose name ends in `ToFile` writes its result to a path.
 
 ## Settings made on the service
-Configure the license key, font registration and the converter's access to local files and to network hosts on the service, a single time, and not in the code. The `winnovative-pdf-next-self-hosted-service` skill explains how. There is no licensing call in the library. Documents carry a demo watermark when the service has no license key.
+Configure the license key, font registration and the converter's access to local files and to network hosts on the service, a single time, and not in the code. The `winnovative-pdf-next-self-hosted-service` skill explains how. There is no licensing call in the library. Documents carry a demo watermark when the service has no license key. Sending local resources is unrelated to these settings: there the library reads a page from the application's own computer, together with the files it references, and puts them in the request.
 
 ## Rules for the code you generate
 - Use Composer to install `winnovative/next-client`, and import classes from the namespace `Winnovative\Next\Client`.

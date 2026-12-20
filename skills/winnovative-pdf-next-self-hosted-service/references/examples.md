@@ -227,6 +227,8 @@ docker run -d -p 127.0.0.1:8460:8460 \
     winnovative/winnovative-next-service:21.4.1
 ```
 
+This sample suits a service that other machines call and that converts pages hosted on its own machine too. Without such a need, omit `Network:Host` and `Conversion:AllowLocalhostAccess`; a service listening beyond 127.0.0.1 should always have an API key.
+
 ```json
 {
   "Network": { "Host": "0.0.0.0", "Port": 8460 },

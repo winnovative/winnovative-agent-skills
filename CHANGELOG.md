@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+- Comments added where a sample loosens a protection: local resources sent by the client libraries, the owner password and the certificate that are only samples, and the service settings example.
+- Azure sample: registry sign-in through `az acr login`. Google Cloud sample: a note on `--allow-unauthenticated`. Troubleshooting: the safe solution comes first.
+
 ## 1.1.1
 - Web application samples: a document URL coming from a request is fetched only when it is an http or https address.
 - AWS sample: the application port is opened for the caller address, not for all addresses.

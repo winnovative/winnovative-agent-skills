@@ -34,6 +34,8 @@ byte[] pdf = converter.ConvertHtml(
 ### Convert a Page That Lives on Your Computer
 
 ```csharp
+// Files of this computer are out of reach for the service. The option makes the library upload the page along
+// with the CSS, image and font files it references by relative address, so turn it on for your own pages only.
 var converter = new HtmlToPdfConverter { SendLocalResources = true };
 converter.ConvertUrlToFile(@"C:\site\index.html", "Site.pdf");
 ```

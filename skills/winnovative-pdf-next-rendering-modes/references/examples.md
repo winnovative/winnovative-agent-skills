@@ -275,6 +275,7 @@ namespace Winnovative_Next_AspNetDemo.Controllers.HTML_to_PDF
             {
                 // A user password is set but the owner password is not set or the permissions are not the default ones
                 // Set a default owner password
+                // The value below is only a sample. In your application take the owner password from your configuration
                 pdfMerge.PdfSecurityOptions.OwnerPassword = "owner";
             }
         }

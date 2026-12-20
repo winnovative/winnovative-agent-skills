@@ -221,7 +221,7 @@ except WinnovativeNextClientError as error:
 - The result of a conversion to PDF is `bytes`. The result of a conversion to Markdown or text is `str`.
 
 ## Settings that belong to the service
-Some settings are made a single time on the service and never in the code: the license key, font registration, and what the converter may access among local files and network hosts. The `winnovative-pdf-next-self-hosted-service` skill covers them. There is no licensing call in the library. If the service has no license key, a demo watermark appears on the documents.
+Some settings are made a single time on the service and never in the code: the license key, font registration, and what the converter may access among local files and network hosts. The `winnovative-pdf-next-self-hosted-service` skill covers them. There is no licensing call in the library. If the service has no license key, a demo watermark appears on the documents. Sending local resources is unrelated to these settings: there the library reads a page from the application's own computer, together with the files it references, and puts them in the request.
 
 ## Rules for the code you generate
 - The package to install is `winnovative-next-client`; the module to import from is `winnovative_next_client`.

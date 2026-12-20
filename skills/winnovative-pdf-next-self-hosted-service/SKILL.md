@@ -92,6 +92,8 @@ No configuration is needed for the service to work. In a container, the settings
 | `WINNOVATIVE_CONVERSION__NAVIGATIONTIMEOUTSECONDS` | `Conversion:NavigationTimeoutSeconds` | How long a page may take to load; the default is 120 seconds. |
 | `WINNOVATIVE_CONVERSION__REQUESTTIMEOUTSECONDS` | `Conversion:RequestTimeoutSeconds` | How long a request may take to complete; the default is 180 seconds. |
 
+This sample suits a service that other machines call and that converts pages hosted on its own machine too. Without such a need, omit `Network:Host` and `Conversion:AllowLocalhostAccess`; a service listening beyond 127.0.0.1 should always have an API key.
+
 ```json
 {
   "Network": { "Host": "0.0.0.0", "Port": 8460 },

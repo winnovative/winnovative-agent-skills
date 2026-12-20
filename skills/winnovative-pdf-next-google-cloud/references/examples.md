@@ -69,6 +69,8 @@ docker push us-central1-docker.pkg.dev/PROJECT_ID/pdf-images/pdf-app:1
 ### Deploy the Cloud Run Service
 
 ```bash
+# With --allow-unauthenticated anyone can reach the application, as with a public site. Remove the option when only
+# your services call it, and have them authenticate with an identity token
 gcloud run deploy pdf-app --image us-central1-docker.pkg.dev/PROJECT_ID/pdf-images/pdf-app:1 \
   --region us-central1 --allow-unauthenticated \
   --memory 2Gi --cpu 2 --timeout 300 --execution-environment gen2

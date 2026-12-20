@@ -42,6 +42,8 @@ const pdf = await converter.convertHtml(
 ### Convert a Page That Lives on Your Computer
 
 ```javascript
+// Files of this computer are out of reach for the service. The option makes the library upload the page along
+// with the CSS, image and font files it references by relative address, so turn it on for your own pages only.
 const converter = new HtmlToPdfConverter({ sendLocalResources: true });
 await converter.convertUrlToFile("/home/user/site/index.html", "site.pdf");
 ```

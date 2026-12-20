@@ -228,7 +228,7 @@ Nothing else differs between the two packages: classes, properties, default valu
 - In the document options for Word, Excel, RTF and Markdown, `AddHtmlTemplate`.
 
 ## Settings that belong to the service
-The service, and never the application code, is where the following are configured a single time: the license key, font registration, and what the converter may reach among local files and network hosts. The `winnovative-pdf-next-self-hosted-service` skill explains this. There is no licensing call in the client. If the service has no license key, a demo watermark appears on the documents.
+The service, and never the application code, is where the following are configured a single time: the license key, font registration, and what the converter may reach among local files and network hosts. The `winnovative-pdf-next-self-hosted-service` skill explains this. There is no licensing call in the client. If the service has no license key, a demo watermark appears on the documents. Sending local resources is unrelated to these settings: there the library reads a page from the application's own computer, together with the files it references, and puts them in the request.
 
 ## Rules when you generate code
 - For a .NET application that runs on Windows, Linux or macOS, choose the Winnovative PDF Next library, whose namespace is `Winnovative.Pdf.Next`. Choose `Winnovative.Pdf.Next.Client` in these cases only: the library cannot be used there, or the user asked for the client.
